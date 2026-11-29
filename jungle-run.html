@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b1d13">
-<title>Jungle Run — Endless Runner</title>
+<meta name="theme-color" content="#0d1522">
+<title>City Run — Endless Runner</title>
 <style>
 :root{
   --ink:#f4efdd; --ink-dim:#c9c2a6; --ink-faint:#8f9678;
-  --glass:rgba(13,32,20,.82); --glass-2:rgba(20,46,28,.92);
+  --glass:rgba(13,20,34,.85); --glass-2:rgba(18,28,46,.94);
   --line:rgba(244,239,221,.14); --line-soft:rgba(244,239,221,.08);
   --leaf:#69b84a; --leaf-hi:#8fd95f; --leaf-deep:#3d7a2a;
   --gold:#ffc93c; --gold-deep:#d99a16; --key:#7fd4ff;
@@ -17,7 +17,7 @@
   --font:"Trebuchet MS","Segoe UI",Verdana,system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#0b1d13;font-family:var(--font);color:var(--ink)}
+html,body{height:100%;overflow:hidden;background:#0d1522;font-family:var(--font);color:var(--ink)}
 #gl{position:fixed;inset:0}
 #gl canvas{display:block}
 button{font-family:var(--font);cursor:pointer;border:none;background:none;color:inherit}
@@ -56,7 +56,7 @@ img{user-select:none;-webkit-user-drag:none}
 .dot.coin{background:radial-gradient(circle at 35% 35%,#ffe98a,var(--gold) 55%,var(--gold-deep));box-shadow:inset 0 0 0 2px rgba(120,72,0,.45)}
 .dot.key{background:var(--key);clip-path:polygon(30% 0,70% 0,70% 38%,100% 38%,100% 62%,70% 62%,70% 100%,30% 100%,30% 62%,0 62%,0 38%,30% 38%);border-radius:0}
 h1.logo{font-size:52px;font-weight:900;line-height:.98;text-align:center;letter-spacing:.005em;
-  color:var(--ink);text-shadow:0 3px 0 #2c5a1e,0 6px 0 rgba(20,46,22,.9),0 14px 34px rgba(0,0,0,.6)}
+  color:var(--ink);text-shadow:0 3px 0 #1d4e79,0 6px 0 rgba(16,32,58,.9),0 14px 34px rgba(0,0,0,.6)}
 h1.logo .accent{color:var(--gold);text-shadow:0 3px 0 #8a5d06,0 6px 0 rgba(74,48,4,.9),0 14px 34px rgba(0,0,0,.6)}
 .tagline{text-align:center;color:var(--ink-dim);font-size:14px;font-weight:700;margin-top:10px;letter-spacing:.06em;text-transform:uppercase}
 
@@ -66,7 +66,7 @@ h1.logo .accent{color:var(--gold);text-shadow:0 3px 0 #8a5d06,0 6px 0 rgba(74,48
 .card p{font-size:13px;color:var(--ink-dim);line-height:1.45}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .char-card{text-align:center;padding:12px 10px;position:relative}
-.char-card canvas{width:92px;height:92px;border-radius:14px;background:radial-gradient(circle at 50% 32%,#2e5d33,#122a18 78%);border:1px solid var(--line-soft)}
+.char-card canvas{width:92px;height:92px;border-radius:14px;background:radial-gradient(circle at 50% 32%,#2a4a73,#101c2e 78%);border:1px solid var(--line-soft)}
 .char-card .nm{font-weight:900;font-size:15px;margin-top:8px}
 .char-card .pr{font-size:12.5px;color:var(--ink-dim);margin:3px 0 9px;font-weight:700}
 .char-card.sel{border-color:var(--leaf);box-shadow:0 0 0 1px var(--leaf),var(--shadow)}
@@ -86,7 +86,7 @@ h1.logo .accent{color:var(--gold);text-shadow:0 3px 0 #8a5d06,0 6px 0 rgba(74,48
 .rank-row .pos{font-weight:900;font-size:16px;width:30px;color:var(--ink-faint)}
 .rank-row.me{border-color:var(--gold);background:rgba(255,201,60,.08)}
 .tabs{display:flex;gap:8px;width:100%;max-width:520px;margin-bottom:12px}
-.tabs .btn{flex:1}
+.tabs .btn{flex:1;min-width:0;padding-left:5px;padding-right:5px;white-space:nowrap}
 .tabs .btn.sel{background:var(--leaf);color:#0e2410;border-color:var(--leaf-hi)}
 
 /* ---------- HUD ---------- */
@@ -102,7 +102,7 @@ h1.logo .accent{color:var(--gold);text-shadow:0 3px 0 #8a5d06,0 6px 0 rgba(74,48
 #hud .tr{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #hud .tr .row2{display:flex;gap:8px;pointer-events:auto}
 #power-chips{position:absolute;left:14px;top:calc(118px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
-.chip{display:none;align-items:center;gap:7px;background:rgba(8,22,12,.72);border:1px solid var(--line);
+.chip{display:none;align-items:center;gap:7px;background:rgba(8,14,26,.72);border:1px solid var(--line);
   border-radius:999px;padding:5px 11px 5px 7px;font-size:12px;font-weight:800}
 .chip.on{display:inline-flex}
 .chip .cdot{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;background:rgba(244,239,221,.15)}
@@ -116,7 +116,7 @@ h1.logo .accent{color:var(--gold);text-shadow:0 3px 0 #8a5d06,0 6px 0 rgba(74,48
 #btn-board:active{transform:scale(.93)}
 #banner{position:fixed;left:0;right:0;top:24%;text-align:center;z-index:16;pointer-events:none;
   font-size:30px;font-weight:900;letter-spacing:.02em;color:var(--ink);
-  text-shadow:0 3px 0 rgba(24,54,20,.9),0 10px 30px rgba(0,0,0,.65);opacity:0;transform:scale(.86);transition:all .3s cubic-bezier(.2,1.6,.4,1)}
+  text-shadow:0 3px 0 rgba(16,32,58,.9),0 10px 30px rgba(0,0,0,.65);opacity:0;transform:scale(.86);transition:all .3s cubic-bezier(.2,1.6,.4,1)}
 #banner.show{opacity:1;transform:scale(1)}
 #banner small{display:block;font-size:14px;color:var(--gold);letter-spacing:.14em;margin-top:4px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 #toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:40;
@@ -139,7 +139,7 @@ h1.logo .accent{color:var(--gold);text-shadow:0 3px 0 #8a5d06,0 6px 0 rgba(74,48
 .dialog input:focus{border-color:var(--leaf)}
 
 /* ---------- loading ---------- */
-#scr-loading{background:#0b1d13;z-index:60;align-items:center;justify-content:center}
+#scr-loading{background:#0d1522;z-index:60;align-items:center;justify-content:center}
 #load-bar-wrap{width:min(300px,74vw);height:10px;border-radius:6px;background:rgba(244,239,221,.12);overflow:hidden;margin-top:26px}
 #load-bar{height:100%;width:0%;background:var(--leaf);border-radius:6px;transition:width .3s}
 #load-tip{margin-top:14px;font-size:12.5px;color:var(--ink-faint);font-weight:700;letter-spacing:.05em}
@@ -209,10 +209,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
     </div>
   </div>
   <div id="power-chips">
-    <span class="chip" id="chip-glider"><span class="cdot">🍃</span>Glider <span class="ct"></span></span>
+    <span class="chip" id="chip-glider"><span class="cdot">🚀</span>Jetpack <span class="ct"></span></span>
     <span class="chip" id="chip-magnet"><span class="cdot">🧲</span>Magnet <span class="ct"></span></span>
     <span class="chip" id="chip-multi"><span class="cdot">✖</span>2× Score <span class="ct"></span></span>
-    <span class="chip" id="chip-sneakers"><span class="cdot">👟</span>Super Vines <span class="ct"></span></span>
+    <span class="chip" id="chip-sneakers"><span class="cdot">👟</span>Super Sneakers <span class="ct"></span></span>
     <span class="chip" id="chip-board"><span class="cdot">🛹</span>Board <span class="ct"></span></span>
   </div>
   <button id="btn-board">🛹<small>BOARD</small></button>
@@ -223,11 +223,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
 <!-- LOADING -->
 <div class="screen on" id="scr-loading">
   <div style="flex:1"></div>
-  <h1 class="logo">JUNGLE<br><span class="accent">RUN</span></h1>
+  <h1 class="logo">CITY<br><span class="accent">RUN</span></h1>
   <div id="load-bar-wrap"><div id="load-bar"></div></div>
-  <div id="load-tip">SHARPENING THE VINES…</div>
+  <div id="load-tip">ROLLING INTO THE STATION…</div>
   <div style="flex:1"></div>
-  <div class="foot-note">A tiny monkey. A very large jungle.</div>
+  <div class="foot-note">One kid. One guard. Every train in the city.</div>
 </div>
 
 <!-- HOME / MAIN MENU -->
@@ -240,8 +240,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
     </div>
   </div>
   <div id="home-mid">
-    <h1 class="logo">JUNGLE<br><span class="accent">RUN</span></h1>
-    <div class="tagline">Outrun the tiger</div>
+    <h1 class="logo">CITY<br><span class="accent">RUN</span></h1>
+    <div class="tagline">Outrun the Guard</div>
     <div class="pill" style="margin-top:14px">🏆 Best&nbsp;<b id="home-best">0</b></div>
     <button class="btn primary" id="btn-play">▶&nbsp; PLAY</button>
     <div class="card" id="daily-card">
@@ -253,7 +253,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
       </div>
     </div>
     <div id="home-menu">
-      <button class="menu-btn" data-nav="chars"><span class="mi">🐵</span>Monkeys</button>
+      <button class="menu-btn" data-nav="chars"><span class="mi">🧒</span>Characters</button>
       <button class="menu-btn" data-nav="shop"><span class="mi">🛒</span>Shop</button>
       <button class="menu-btn" data-nav="missions"><span class="mi">🎯</span>Missions<span class="nb" id="nb-missions">!</span></button>
       <button class="menu-btn" data-nav="ranks"><span class="mi">🏆</span>Ranks</button>
@@ -269,7 +269,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
 <div class="screen dim" id="scr-boost">
   <div class="topbar"><button class="icon-btn" data-back>←</button><h2>Run Boosts</h2></div>
   <div class="scroll">
-    <p style="color:var(--ink-dim);font-size:13.5px;line-height:1.5;margin-bottom:12px">Optional boosts for your next run. Paid once, active for one run only.</p>
+    <p style="color:var(--ink-dim);font-size:13.5px;line-height:1.5;margin-bottom:12px">Optional boosts for your next run. Boosters in your bag (from the Store) are used first — no charge. Otherwise paid once, active for one run only.</p>
     <div class="card boost-card" id="boost-head">
       <div class="mini-ico">🚀</div>
       <div class="grow"><h3>Head Start</h3><p>Blast through the first 500 m at full speed — nothing can stop you.</p></div>
@@ -280,6 +280,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
       <div class="grow"><h3>Score Booster</h3><p>+5 on your score multiplier for the whole run.</p></div>
       <div style="text-align:right"><div class="pill"><span class="dot coin"></span>500</div><div class="tick">✓</div></div>
     </div>
+    <div class="card boost-card" id="boost-coin">
+      <div class="mini-ico">🪙</div>
+      <div class="grow"><h3>Coin Booster</h3><p>Every coin worth +50% for the whole run.</p></div>
+      <div style="text-align:right"><div class="pill"><span class="dot coin"></span>400</div><div class="tick">✓</div></div>
+    </div>
     <button class="btn primary" id="btn-boost-go" style="width:100%;margin-top:6px">Start Run ▶</button>
     <button class="btn" id="btn-boost-skip" style="width:100%;margin-top:10px">No boosts — just run</button>
   </div>
@@ -287,20 +292,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
 
 <!-- CHARACTERS -->
 <div class="screen dim" id="scr-chars">
-  <div class="topbar"><button class="icon-btn" data-back>←</button><h2>Monkeys</h2>
-    <div class="wallet"><span class="pill"><span class="dot coin"></span><span class="w-coins">0</span></span><span class="pill"><span class="dot key"></span><span class="w-keys">0</span></span></div></div>
+  <div class="topbar"><button class="icon-btn" data-back>←</button><h2>Characters</h2>
+    <div class="wallet"><span class="pill"><span class="dot coin"></span><span class="w-coins">0</span></span><span class="pill"><span class="dot key"></span><span class="w-keys">0</span></span><span class="pill">🎨<span class="w-spray">0</span></span><span class="pill">🎟<span class="w-trials">0</span></span></div></div>
   <div class="scroll"><div class="grid2" id="char-grid"></div>
-  <p class="foot-note">Every monkey runs the same — pick the look you love. New monkeys are pure style.</p></div>
+  <p class="foot-note">Every runner plays the same — pick your look. Outfits are pure style; spray cans (found in runs) unlock them. Trial passes 🎟 let you test any locked runner or board for one run.</p></div>
 </div>
 
 <!-- SHOP -->
 <div class="screen dim" id="scr-shop">
   <div class="topbar"><button class="icon-btn" data-back>←</button><h2>Shop</h2>
-    <div class="wallet"><span class="pill"><span class="dot coin"></span><span class="w-coins">0</span></span><span class="pill"><span class="dot key"></span><span class="w-keys">0</span></span></div></div>
-  <div class="tabs"><button class="btn sel" id="tab-boards">Boards 🛹</button><button class="btn" id="tab-upgrades">Upgrades ⬆</button></div>
+    <div class="wallet"><span class="pill"><span class="dot coin"></span><span class="w-coins">0</span></span><span class="pill"><span class="dot key"></span><span class="w-keys">0</span></span><span class="pill">🎨<span class="w-spray">0</span></span><span class="pill">🎟<span class="w-trials">0</span></span></div></div>
+  <div class="tabs"><button class="btn small sel" id="tab-boards">Boards 🛹</button><button class="btn small" id="tab-outfits">Outfits 🎨</button><button class="btn small" id="tab-upgrades">Upgrades ⬆</button><button class="btn small" id="tab-packs">Packs 💰</button><button class="btn small" id="tab-bundles">Bundles 🎁</button></div>
   <div class="scroll">
     <div id="shop-boards" class="grid2"></div>
+    <div id="shop-outfits" class="grid2" style="display:none"></div>
     <div id="shop-upgrades" style="display:none"></div>
+    <div id="shop-packs" style="display:none"></div>
+    <div id="shop-bundles" style="display:none"></div>
   </div>
 </div>
 
@@ -334,14 +342,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
 <div class="screen dim" id="scr-settings">
   <div class="topbar"><button class="icon-btn" data-back>←</button><h2>Settings</h2></div>
   <div class="scroll"><div class="card">
-    <div class="set-row"><label>Music<small>Jungle groove, reacts to your run</small></label><input type="range" id="set-music" min="0" max="100" value="70"></div>
+    <div class="set-row"><label>Music<small>City beat, reacts to your run</small></label><input type="range" id="set-music" min="0" max="100" value="70"></div>
     <div class="set-row"><label>Sound FX<small>Coins, jumps, crashes, clicks</small></label><input type="range" id="set-sfx" min="0" max="100" value="85"></div>
     <div class="set-row"><label>Graphics<small>Shadows &amp; detail</small></label>
       <div class="seg" id="set-quality"><button data-q="low">Low</button><button data-q="high" class="sel">High</button></div></div>
     <div class="set-row"><label>Reset progress<small>Wallet, unlocks, missions, ranks</small></label>
       <button class="btn danger small" id="btn-reset">Reset</button></div>
   </div>
-  <p class="foot-note">Jungle Run — an original endless runner.<br>Built with Three.js. No ads, no tracking, just running.</p></div>
+  <p class="foot-note">City Run — an original endless runner.<br>Built with Three.js. No ads, no tracking, just running.</p></div>
 </div>
 
 <!-- HOW TO -->
@@ -349,14 +357,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
   <div class="topbar"><button class="icon-btn" data-back>←</button><h2>How to Play</h2></div>
   <div class="scroll"><div class="card">
     <p style="font-size:14.5px;line-height:1.75">
-    👆 <b>Swipe left / right</b> — switch lane<br>
-    👆 <b>Swipe up</b> — jump the logs<br>
-    👆 <b>Swipe down</b> — roll under the vines<br>
+    👆 <b>Swipe left / right</b> — switch track<br>
+    👆 <b>Swipe up</b> — jump the barriers and ramps<br>
+    👆 <b>Swipe down</b> — slide under the signals<br>
     🖱️ <b>Arrow keys / WASD</b> work on desktop<br>
     🛹 <b>Double-tap</b> (or the Board button) — ride your board; it eats one crash<br>
-    🍃 Grab the <b>Leaf Glider</b> to fly the coin river<br>
-    🧲 <b>Magnet</b>, 👟 <b>Super Vines</b>, ⭐ <b>2×</b> — grab them all<br>
-    🐯 Stumble and the tiger comes back. Don't stumble twice.</p>
+    🚀 Grab the <b>Jetpack</b> to fly the coin lines over the trains<br>
+    🧲 <b>Magnet</b>, 👟 <b>Super Sneakers</b>, ⭐ <b>2×</b> — grab them all<br>
+    🎨 <b>Spray cans</b> drop in runs — spend them on outfits in the Store<br>
+    👮 Stumble and the guard (and his dog) come back. Don't stumble twice.</p>
   </div></div>
 </div>
 
@@ -397,8 +406,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;heigh
 
 <!-- EXIT DIALOG -->
 <div class="dialog" id="dlg-exit"><div class="box panel">
-  <h3>Leave the jungle?</h3>
-  <p>Your coins, monkeys and missions are saved on this device. The tiger will wait. Probably.</p>
+  <h3>Leave the city?</h3>
+  <p>Your coins, runners and missions are saved on this device. The guard will wait. Probably.</p>
   <div class="btns"><button class="btn" id="btn-exit-stay">Keep Playing</button><button class="btn danger" id="btn-exit-yes">Exit</button></div>
 </div></div>
 
@@ -429,7 +438,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <script>
 'use strict';
 /* ============================================================
-   JUNGLE RUN — original endless runner (Three.js, single file)
+   CITY RUN — original endless city runner (Three.js, single file)
    ============================================================ */
 window.__jrErrors = [];
 window.addEventListener('error', e => { window.__jrErrors.push(String(e.message || e.error)); });
@@ -448,15 +457,19 @@ const SAVE_KEY = 'jungleRun.v1';
 function defaultSave() {
   return {
     coins: 250, keys: 1, best: 0, bestDist: 0, totalRuns: 0,
-    charsOwned: ['koko'], charSel: 'koko',
-    boardsOwned: ['plank'], boardSel: 'plank',
+    charsOwned: ['arlo'], charSel: 'arlo',
+    boardsOwned: ['deck'], boardSel: 'deck',
+    spray: 0, trials: 2, outfitsOwned: [], outfitSel: {},
+    huntXp: 0, hunt: { claimed: [] },
+    starterBought: false, eventBought: false, dealDate: '',
+    boostInv: { head: 0, score: 0, coin: 0 },
     upgrades: { magnet: 0, glider: 0, board: 0, sneakers: 0, multi: 0 },
     mult: 1, missions: null, missionDone: 0,
     daily: { date: '', progress: 0, claimed: false },
     giftDate: '',
     ranks: [],
     settings: { music: 70, sfx: 85, quality: 'high' },
-    stats: { coins: 0, powerups: 0, bananas: 0, jumps: 0, slides: 0, boxes: 0, keysGot: 0, boardSec: 0, nearMiss: 0 }
+    stats: { coins: 0, powerups: 0, bananas: 0, jumps: 0, slides: 0, boxes: 0, keysGot: 0, boardSec: 0, nearMiss: 0, sprayGot: 0 }
   };
 }
 let SAVE;
@@ -464,31 +477,140 @@ try { SAVE = Object.assign(defaultSave(), JSON.parse(localStorage.getItem(SAVE_K
       SAVE.settings = Object.assign(defaultSave().settings, SAVE.settings || {});
       SAVE.stats = Object.assign(defaultSave().stats, SAVE.stats || {});
       SAVE.upgrades = Object.assign(defaultSave().upgrades, SAVE.upgrades || {});
+      SAVE.hunt = Object.assign(defaultSave().hunt, SAVE.hunt || {});
+      SAVE.boostInv = Object.assign(defaultSave().boostInv, SAVE.boostInv || {});
+      SAVE.outfitSel = SAVE.outfitSel || {};
+      SAVE.outfitsOwned = SAVE.outfitsOwned || [];
+      SAVE.spray = SAVE.spray || 0;
+      SAVE.trials = SAVE.trials === undefined ? 2 : SAVE.trials;
+      SAVE.huntXp = SAVE.huntXp || 0;
 } catch (e) { SAVE = defaultSave(); }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); } catch (e) {} }
 
 /* ---------------- DATA ---------------- */
 const CHARACTERS = [
-  { id: 'koko',   name: 'Koko',        fur: 0x8a5a33, belly: 0xe8c39a, ear: 0xe8c39a, acc: 'none',    price: 0,    cur: 'coins', desc: 'The original jungle runner.' },
-  { id: 'ginger', name: 'Ginger',      fur: 0xc46a24, belly: 0xf6d7ae, ear: 0xf6d7ae, acc: 'leaf',    price: 1500, cur: 'coins', desc: 'Fast paws, faster grin.' },
-  { id: 'snowy',  name: 'Snowy',       fur: 0xd9d9de, belly: 0xffffff, ear: 0xf2cfcf, acc: 'flower',  price: 4000, cur: 'coins', desc: 'Cool head in a hot jungle.' },
-  { id: 'queen',  name: 'Coco Queen',  fur: 0x5a3a22, belly: 0xdcb287, ear: 0xdcb287, acc: 'crown',   price: 8000, cur: 'coins', desc: 'Royalty of the canopy.' },
-  { id: 'shadow', name: 'Shadow',      fur: 0x3c3f45, belly: 0x9aa0a8, ear: 0x9aa0a8, acc: 'bandana', price: 5,    cur: 'keys',  desc: 'You hear him before you see him. Barely.' },
-  { id: 'golden', name: 'Golden Koko', fur: 0xe0aa2e, belly: 0xffe9a3, ear: 0xffe9a3, acc: 'cap',     price: 12,   cur: 'keys',  desc: 'Worth his weight in bananas.' }
+  { id: 'arlo',     name: 'Arlo',         price: 0,     cur: 'coins', rig: 'boy',  skin: 0xf6c99b, hair: 0x5a3420, hairStyle: 'goggles', capColor: 0x8a5a28, hoodie: 0xa85a38, tee: 0x5a2e22, trim: 0xd9a45e, scarf: 0xc96f3b, jeans: 0x6e3b26, shoes: 0x3f4650, pack: 0x7a4a2a, acc: 'none',   desc: 'The adventurer of the city line. Goggles up, guard behind.' },
+  { id: 'milo',     name: 'Milo',         price: 800,   cur: 'coins', rig: 'boy',  skin: 0xe8b184, hair: 0x2b1c12, hairStyle: 'capBack', capColor: 0xf27607, hoodie: 0x69b84a, tee: 0xffffff, jeans: 0x2f3e55, shoes: 0xd23b2e, pack: 0x8d99ae, acc: 'none',   desc: 'Small legs, huge engine.' },
+  { id: 'zara',     name: 'Zara',         price: 1500,  cur: 'coins', rig: 'girl', skin: 0xc98a5e, hair: 0x2b1c12, hairStyle: 'pony',    capColor: 0xd23b2e, hoodie: 0xff7eb0, tee: 0xffffff, jeans: 0x22242c, shoes: 0xffffff, pack: 0x7a4fa0, acc: 'none',   desc: 'Outruns the last train home.' },
+  { id: 'dev',      name: 'Dev',          price: 2500,  cur: 'coins', rig: 'boy',  skin: 0xa86a3c, hair: 0x14100c, hairStyle: 'beanie',  capColor: 0x274b73, hoodie: 0xf2a007, tee: 0x22242c, jeans: 0x3a5a8c, shoes: 0x22242c, pack: 0x2e8fa3, acc: 'none',   desc: 'Knows every shortcut in the yard.' },
+  { id: 'kian',     name: 'Kian',         price: 4000,  cur: 'coins', rig: 'boy',  skin: 0xf2c79b, hair: 0x6b4423, hairStyle: 'capFwd',  capColor: 0x274b73, hoodie: 0x8d99ae, tee: 0xd23b2e, jeans: 0x2f3e55, shoes: 0xffffff, pack: 0xd23b2e, acc: 'none',   desc: 'Cool head, quicker feet.' },
+  { id: 'ruby',     name: 'Ruby',         price: 6000,  cur: 'coins', rig: 'girl', skin: 0xffd9b3, hair: 0xa83c1e, hairStyle: 'bun',     capColor: 0xd23b2e, hoodie: 0xd23b2e, tee: 0xffffff, jeans: 0x7fb2d9, shoes: 0xf2d13c, pack: 0x69b84a, acc: 'none',   desc: 'Red hoodie, red line, gone.' },
+  { id: 'omar',     name: 'Omar',         price: 8000,  cur: 'coins', rig: 'boy',  skin: 0x8a5630, hair: 0x0e0c0a, hairStyle: 'hair',    capColor: 0xd23b2e, hoodie: 0x7a4fa0, tee: 0xffffff, jeans: 0x8c7a4a, shoes: 0xffffff, pack: 0xe07b26, acc: 'none',   desc: 'Silent. Until the whistle blows.' },
+  { id: 'pixel',    name: 'Pixel',        price: 10000, cur: 'coins', rig: 'boy',  skin: 0xf2c79b, hair: 0x1c1a17, hairStyle: 'spiky',   capColor: 0xd23b2e, hoodie: 0x22242c, tee: 0x8fd95f, jeans: 0x14141f, shoes: 0x8fd95f, pack: 0x3fd4c8, acc: 'phones', desc: 'Speedruns the city for fun.' },
+  { id: 'nova',     name: 'Nova',         price: 12000, cur: 'coins', rig: 'girl', skin: 0xe8b184, hair: 0x2aa79b, hairStyle: 'pony',    capColor: 0xd23b2e, hoodie: 0x5a3fd4, tee: 0xffffff, jeans: 0x22242c, shoes: 0x3fd4c8, pack: 0xff4fd8, acc: 'none',   desc: 'Born on the night line.' },
+  { id: 'blaze',    name: 'Blaze',        price: 15000, cur: 'coins', rig: 'boy',  skin: 0xc98a5e, hair: 0xd23b2e, hairStyle: 'mohawk',  capColor: 0xd23b2e, hoodie: 0xe07b26, tee: 0x22242c, jeans: 0x3a5a8c, shoes: 0xd23b2e, pack: 0x22242c, acc: 'shades', desc: 'Too loud to catch.' },
+  { id: 'ivy',      name: 'Ivy',          price: 18000, cur: 'coins', rig: 'girl', skin: 0xffd9b3, hair: 0x3f7d2c, hairStyle: 'long',    capColor: 0xd23b2e, hoodie: 0xe8e0c8, tee: 0x3f7d2c, jeans: 0x2c4a22, shoes: 0x8a5a33, pack: 0xd96a2e, acc: 'scarf',  desc: 'Platform royalty, downtown division.' },
+  { id: 'rex',      name: 'Rex',          price: 22000, cur: 'coins', rig: 'boy',  skin: 0xa86a3c, hair: 0x14100c, hairStyle: 'capBack', capColor: 0x14141f, hoodie: 0x5c6b3c, tee: 0xffffff, jeans: 0x14141f, shoes: 0xf27607, pack: 0x3a3f45, acc: 'shades', desc: 'Ex-yard legend. Still got it.' },
+  { id: 'luna',     name: 'Luna',         price: 3,     cur: 'keys',  rig: 'girl', skin: 0xffd9b3, hair: 0xd9d9de, hairStyle: 'bun',     capColor: 0xd23b2e, hoodie: 0x274b73, tee: 0xd9d9de, jeans: 0x2a3560, shoes: 0xd9d9de, pack: 0x5a3fd4, acc: 'none',   desc: 'Runs the neon district after dark.' },
+  { id: 'volt',     name: 'Volt',         price: 5,     cur: 'keys',  rig: 'boy',  skin: 0xf2c79b, hair: 0xf2d13c, hairStyle: 'goggles', capColor: 0x8a5a28, hoodie: 0xf2d13c, tee: 0x22242c, trim: 0x22242c, scarf: 0xe07b26, jeans: 0x3a5a8c, shoes: 0x22242c, pack: 0x274b73, acc: 'none',   desc: 'Third rail energy.' },
+  { id: 'metro',    name: 'Captain Metro', price: 8,    cur: 'keys',  rig: 'boy',  skin: 0xc98a5e, hair: 0x2b1c12, hairStyle: 'capFwd',  capColor: 0x1c3d5a, hoodie: 0x1c3d5a, tee: 0xffc93c, jeans: 0x1c2a3d, shoes: 0x14141f, pack: 0xffc93c, acc: 'none',   desc: 'He owns the timetable. And ignores it.' },
+  { id: 'midas',    name: 'Midas',        price: 12,    cur: 'keys',  rig: 'boy',  skin: 0xe8b184, hair: 0x8a5d06, hairStyle: 'capBack', capColor: 0xe0aa2e, hoodie: 0xe0aa2e, tee: 0xfff2c0, jeans: 0x8a5d06, shoes: 0xe0aa2e, pack: 0xfff2c0, acc: 'shades', desc: 'Everything he touches turns to coins.' },
+  { id: 'phantom',  name: 'Neon Phantom', price: 10,    cur: 'keys',  rig: 'girl', skin: 0xffd9b3, hair: 0xff4fd8, hairStyle: 'pony',    capColor: 0xd23b2e, hoodie: 0x14141f, tee: 0xff4fd8, jeans: 0x0e0e14, shoes: 0xff4fd8, pack: 0x3fd4c8, acc: 'shades', desc: 'LIMITED — a rumour with a ponytail.', limited: true },
+  { id: 'solstice', name: 'Solstice',     price: 20000, cur: 'coins', rig: 'boy',  skin: 0xf2c79b, hair: 0xe8c86a, hairStyle: 'hair',    capColor: 0xd23b2e, hoodie: 0xff8c42, tee: 0xffffff, jeans: 0x2e8fa3, shoes: 0xffffff, pack: 0xffd166, acc: 'shades', desc: 'LIMITED — sunset yard royalty.', limited: true }
 ];
 const BOARDS = [
-  { id: 'plank',  name: 'Wooden Plank',  color: 0x9a6a3a, trim: 0x6e4a24, price: 0,    cur: 'coins', premium: false, desc: 'Trusty carved jungle wood.' },
-  { id: 'bamboo', name: 'Bamboo Rider',  color: 0xb9c25e, trim: 0x7d8c36, price: 2500, cur: 'coins', premium: false, desc: 'Light, springy, quick.' },
-  { id: 'leaf',   name: 'Leaf Surfer',   color: 0x4da653, trim: 0x2c6e31, price: 6000, cur: 'coins', premium: false, desc: 'One very large, very brave leaf.' },
-  { id: 'royal',  name: 'Royal Vine',    color: 0xd9a41f, trim: 0x8a5d06, price: 8,    cur: 'keys',  premium: true,  desc: 'Premium ride: +50% board time, golden trail.' }
+  { id: 'deck',     name: 'Street Deck',   color: 0x3a6ea5, trim: 0x24455f, price: 0,     cur: 'coins', premium: false, power: null,     desc: 'Trusty city deck. Scuffed, loved.' },
+  { id: 'bamboo',   name: 'Bamboo Cruiser', color: 0xb9c25e, trim: 0x7d8c36, price: 1500, cur: 'coins', premium: false, power: null,     desc: 'Light, springy, quick.' },
+  { id: 'graffiti', name: 'Graffiti Blast', color: 0xd94f9e, trim: 0x7a2060, price: 3000, cur: 'coins', premium: false, power: null,     desc: 'Fresh paint, zero permission.' },
+  { id: 'lava',     name: 'Lava Flow',     color: 0xe64f1e, trim: 0x7a2408, price: 5000,  cur: 'coins', premium: false, power: null,     desc: 'Runs hot. Looks hotter.' },
+  { id: 'neon',     name: 'Neon Wave',     color: 0x23233d, trim: 0x3fd4c8, price: 7000,  cur: 'coins', premium: false, power: null,     desc: 'Glows through the night district.' },
+  { id: 'guardb',   name: 'Guard Stripe',  color: 0xe07b26, trim: 0x26221f, price: 9000,  cur: 'coins', premium: false, power: null,     desc: 'Stripes earn respect on any platform.' },
+  { id: 'galaxy',   name: 'Galaxy Glide',  color: 0x3b2a6b, trim: 0x8f7fe8, price: 12000, cur: 'coins', premium: false, power: null,     desc: 'A little piece of the night sky.' },
+  { id: 'frost',    name: 'Frost Byte',    color: 0xbfe8ff, trim: 0x5aa8c8, price: 4,     cur: 'keys',  premium: false, power: null,     desc: 'Cold grip, zero slip.' },
+  { id: 'guardian', name: 'Guardian Shield', color: 0x2e8fa3, trim: 0xffc93c, price: 8,   cur: 'keys',  premium: false, power: 'shield', desc: 'SUPER BOARD — eats one crash per ride and keeps rolling.' },
+  { id: 'magnetpro', name: 'Magnet Pro',   color: 0xd23b2e, trim: 0x8f1f14, price: 10,    cur: 'keys',  premium: false, power: 'magnet', desc: 'SUPER BOARD — coin magnet is ON while you ride.' },
+  { id: 'rocket',   name: 'Rocket Jump',   color: 0xf2a007, trim: 0x8a5d06, price: 10,    cur: 'keys',  premium: false, power: 'jump',   desc: 'SUPER BOARD — super-jumps while you ride.' },
+  { id: 'royal',    name: 'Royal Gold',    color: 0xd9a41f, trim: 0x8a5d06, price: 15,    cur: 'keys',  premium: true,  power: null,     desc: 'Premium ride: +50% board time, golden trail.' }
 ];
 const UPGRADES = [
   { id: 'magnet',   name: 'Coin Magnet',   ico: '🧲', base: 6,  step: 1.5, unit: 's', cost: 400,  desc: 'Pulls nearby coins to you.' },
-  { id: 'glider',   name: 'Leaf Glider',   ico: '🍃', base: 5,  step: 1.2, unit: 's', cost: 500,  desc: 'Longer flights over the jungle.' },
+  { id: 'glider',   name: 'Jetpack',       ico: '🚀', base: 5,  step: 1.2, unit: 's', cost: 500,  desc: 'Longer jetpack flights over the trains.' },
   { id: 'board',    name: 'Board Time',    ico: '🛹', base: 15, step: 3,   unit: 's', cost: 450,  desc: 'Boards last longer per ride.' },
-  { id: 'sneakers', name: 'Super Vines',   ico: '👟', base: 7,  step: 1.4, unit: 's', cost: 400,  desc: 'Higher jumps, for longer.' },
+  { id: 'sneakers', name: 'Super Sneakers', ico: '👟', base: 7,  step: 1.4, unit: 's', cost: 400,  desc: 'Higher jumps, for longer.' },
   { id: 'multi',    name: '2× Multiplier', ico: '⭐', base: 8,  step: 1.6, unit: 's', cost: 500,  desc: 'Double score lasts longer.' }
 ];
+/* ---------------- OUTFITS (district editions, bought with spray cans) ---------------- */
+const OUTFITS = [
+  { id: 'arlo-sunset',  char: 'arlo', name: 'Sunset Edition',   spray: 25, colors: { hoodie: 0xff8c42, capColor: 0x8a3b12, jeans: 0x5a4632, shoes: 0xffe8c8 } },
+  { id: 'arlo-neon',    char: 'arlo', name: 'Neon Edition',     spray: 40, colors: { hoodie: 0x23233d, capColor: 0x3fd4c8, jeans: 0x1a1a26, shoes: 0xff4fd8 } },
+  { id: 'zara-downtown', char: 'zara', name: 'Downtown Edition', spray: 25, colors: { hoodie: 0x2e8fa3, jeans: 0x3a5a8c, shoes: 0xffffff } },
+  { id: 'zara-neon',    char: 'zara', name: 'Neon Edition',     spray: 40, colors: { hoodie: 0x8f2fd4, jeans: 0x14141f, shoes: 0x3fd4c8 } },
+  { id: 'nova-sunset',  char: 'nova', name: 'Sunset Edition',   spray: 25, colors: { hoodie: 0xff7e5f, jeans: 0x6b4a2f, shoes: 0xffe8c8 } },
+  { id: 'nova-downtown', char: 'nova', name: 'Downtown Edition', spray: 40, colors: { hoodie: 0x274b73, jeans: 0x2f3e55, shoes: 0xf2a007 } },
+  { id: 'luna-sunset',  char: 'luna', name: 'Sunset Edition',   spray: 25, colors: { hoodie: 0xd96a2e, jeans: 0x4a3220, shoes: 0xffe0b0 } },
+  { id: 'luna-neon',    char: 'luna', name: 'Neon Edition',     spray: 40, colors: { hoodie: 0x101828, jeans: 0x0e1420, shoes: 0x7fd4ff } }
+];
+/* ---------------- CURRENCY PACKS (earned currency only — no real money) ---------------- */
+const PACKS = [
+  { id: 'coins-s', name: 'Coin Stash',    ico: '🪙', give: { coins: 600 },            cost: { keys: 1 },    desc: 'A pocketful of coins.' },
+  { id: 'coins-m', name: 'Coin Vault',    ico: '💰', give: { coins: 1800 },           cost: { keys: 2 },    desc: 'A serious stack.' },
+  { id: 'coins-l', name: 'Coin Mountain', ico: '🏔️', give: { coins: 5000 },           cost: { keys: 5 },    desc: 'Climb it. Spend it.' },
+  { id: 'keys-s',  name: 'Key Ring',      ico: '🔑', give: { keys: 3 },               cost: { coins: 2500 }, desc: 'Three shiny keys.' },
+  { id: 'keys-m',  name: 'Key Safe',      ico: '🗝️', give: { keys: 8 },               cost: { coins: 6000 }, desc: 'Keys for the good stuff.' },
+  { id: 'mega',    name: 'Mega Pack',     ico: '🎁', give: { coins: 3000, keys: 5, spray: 3 }, cost: { keys: 9 }, desc: 'Coins, keys and spray cans.' },
+  { id: 'super',   name: 'Super Bundle',  ico: '👑', give: { coins: 8000, keys: 12, spray: 5, trials: 2 }, cost: { coins: 20000 }, desc: 'The whole yard in one bundle.' },
+  { id: 'key-1',   name: 'Single Key',    ico: '🔑', give: { keys: 1 },               cost: { coins: 800 },  desc: 'Just one key, right now.' }
+];
+const BOOSTERS = [
+  { id: 'head',  name: 'Head Start',    ico: '🚀', cost: 300, desc: 'Blast through the first 500 m — nothing can stop you.' },
+  { id: 'score', name: 'Score Booster', ico: '⭐', cost: 500, desc: '+5 score multiplier for the whole run.' },
+  { id: 'coin',  name: 'Coin Booster',  ico: '🪙', cost: 400, desc: 'Every coin worth +50% for the whole run.' }
+];
+/* ---------------- SEASON HUNT (distance ladder) ---------------- */
+const HUNT_TIERS = [
+  { xp: 300,   give: { coins: 150 },  label: '150 coins' },
+  { xp: 800,   give: { coins: 300 },  label: '300 coins' },
+  { xp: 1500,  give: { spray: 3 },    label: '3 spray cans' },
+  { xp: 2500,  give: { keys: 1 },     label: '1 key' },
+  { xp: 4000,  give: { coins: 700 },  label: '700 coins' },
+  { xp: 6000,  give: { trials: 1 },   label: '1 trial pass' },
+  { xp: 8500,  give: { spray: 5 },    label: '5 spray cans' },
+  { xp: 12000, give: { keys: 2 },     label: '2 keys' },
+  { xp: 16000, give: { coins: 1500 }, label: '1,500 coins' },
+  { xp: 22000, give: { keys: 3, spray: 5 }, label: '3 keys + 5 spray' }
+];
+let trialCharId = null, trialBoardId = null;
+function currentBoard() { return BOARDS.find(x => x.id === (trialBoardId || SAVE.boardSel)) || BOARDS[0]; }
+function currentCharDef() {
+  const base = CHARACTERS.find(c => c.id === SAVE.charSel) || CHARACTERS[0];
+  const oid = SAVE.outfitSel && SAVE.outfitSel[base.id];
+  if (!oid) return base;
+  const o = OUTFITS.find(x => x.id === oid);
+  if (!o) return base;
+  return Object.assign({}, base, o.colors);
+}
+function giveRewards(g) {
+  if (!g) return;
+  if (g.coins) SAVE.coins += g.coins;
+  if (g.keys) SAVE.keys += g.keys;
+  if (g.spray) SAVE.spray += g.spray;
+  if (g.trials) SAVE.trials += g.trials;
+  if (g.board && !SAVE.boardsOwned.includes(g.board)) SAVE.boardsOwned.push(g.board);
+  if (g.char && !SAVE.charsOwned.includes(g.char)) SAVE.charsOwned.push(g.char);
+  persist(); refreshWallets();
+}
+function rewardsText(g) {
+  const p = [];
+  if (g.coins) p.push('🪙 ' + fmt(g.coins));
+  if (g.keys) p.push('🔑 ' + g.keys);
+  if (g.spray) p.push('🎨 ' + g.spray);
+  if (g.trials) p.push('🎟 ' + g.trials);
+  if (g.board) { const b = BOARDS.find(x => x.id === g.board); if (b) p.push('🛹 ' + b.name); }
+  if (g.char) { const c = CHARACTERS.find(x => x.id === g.char); if (c) p.push('🧒 ' + c.name); }
+  return p.join(' · ');
+}
+function costText(c) { return c.keys ? '🔑 ' + c.keys : '🪙 ' + fmt(c.coins); }
+function canAfford(c) { return c.keys ? SAVE.keys >= c.keys : SAVE.coins >= c.coins; }
+function payCost(c) { if (c.keys) SAVE.keys -= c.keys; else SAVE.coins -= c.coins; }
+/* sanitize legacy (jungle-era) saves against the city roster */
+if (!CHARACTERS.some(c => c.id === SAVE.charSel)) SAVE.charSel = 'arlo';
+if (!BOARDS.some(b => b.id === SAVE.boardSel)) SAVE.boardSel = 'deck';
+SAVE.charsOwned = (SAVE.charsOwned || []).filter(id => CHARACTERS.some(c => c.id === id));
+if (!SAVE.charsOwned.includes('arlo')) SAVE.charsOwned.unshift('arlo');
+SAVE.boardsOwned = (SAVE.boardsOwned || []).filter(id => BOARDS.some(b => b.id === id));
+if (!SAVE.boardsOwned.includes('deck')) SAVE.boardsOwned.unshift('deck');
+
+
 const upgLevel = id => SAVE.upgrades[id] || 0;
 const upgDuration = id => { const u = UPGRADES.find(x => x.id === id); return u.base + u.step * upgLevel(id); };
 const upgCost = id => { const u = UPGRADES.find(x => x.id === id); return Math.round(u.cost * Math.pow(1.9, upgLevel(id)) / 10) * 10; };
@@ -498,7 +620,7 @@ const MISSION_TYPES = [
   { id: 'coins',    label: n => 'Collect ' + fmt(n) + ' coins',            base: 220,  grow: 1.55 },
   { id: 'distance', label: n => 'Run ' + fmt(n) + ' m in total',           base: 900,  grow: 1.5 },
   { id: 'powerups', label: n => 'Use ' + n + ' power-ups',                 base: 4,    grow: 1.45 },
-  { id: 'bananas',  label: n => 'Grab ' + n + ' banana bunches',           base: 5,    grow: 1.5 },
+  { id: 'bananas',  label: n => 'Grab ' + n + ' energy drinks',           base: 5,    grow: 1.5 },
   { id: 'jumps',    label: n => 'Jump ' + n + ' times',                    base: 25,   grow: 1.5 },
   { id: 'slides',   label: n => 'Slide ' + n + ' times',                   base: 20,   grow: 1.5 },
   { id: 'boxes',    label: n => 'Open ' + n + ' mystery boxes',            base: 3,    grow: 1.4 },
@@ -543,7 +665,7 @@ function dailyDef() {
     { type: 'coins', n: 250, label: 'Collect 250 coins today' },
     { type: 'distance', n: 1500, label: 'Run 1,500 m today' },
     { type: 'powerups', n: 5, label: 'Use 5 power-ups today' },
-    { type: 'bananas', n: 6, label: 'Grab 6 banana bunches today' }
+    { type: 'bananas', n: 6, label: 'Grab 6 energy drinks today' }
   ];
   const k = kinds[seed % kinds.length];
   return { ...k, rewardCoins: seed % 2 === 0 ? 200 : 0, rewardKeys: seed % 2 === 0 ? 0 : 1 };
@@ -641,11 +763,12 @@ const AUDIO = {
       case 'buy': [523, 659, 784].forEach((f, i) => this.tone(f, t + i * 0.05, 0.12, 'triangle', 0.14)); break;
       case 'power': [392, 523, 659, 784].forEach((f, i) => this.tone(f * v(), t + i * 0.055, 0.16, 'triangle', 0.13)); break;
       case 'board': this.noise(t, 0.12, 0.2, 2400, 1.4); this.tone(180, t, 0.1, 'square', 0.1, this.sfxBus, 90); break;
-      case 'roar': this.tone(85, t, 0.55, 'sawtooth', 0.22, this.sfxBus, 60); this.noise(t, 0.5, 0.1, 500, 0.5); break;
+      case 'roar': this.tone(2350, t, 0.16, 'square', 0.055); this.tone(2350, t + 0.2, 0.24, 'square', 0.055); this.tone(300, t, 0.3, 'sawtooth', 0.09, this.sfxBus, 160); break; /* guard whistle + shout */
       case 'mission': [659, 784, 988].forEach((f, i) => this.tone(f, t + i * 0.07, 0.16, 'triangle', 0.12)); break;
       case 'gift': [523, 659, 784, 1047].forEach((f, i) => this.tone(f, t + i * 0.06, 0.15, 'triangle', 0.12)); break;
       case 'whoosh': this.noise(t, 0.16, 0.1, 1400, 0.8); break;
       case 'box': [440, 554, 659, 880].forEach((f, i) => this.tone(f * v(), t + i * 0.05, 0.13, 'sine', 0.12)); break;
+      case 'spray': this.noise(t, 0.18, 0.12, 3200, 0.8); this.tone(1180 * v(), t + 0.05, 0.1, 'sine', 0.1); break;
     }
   }
 };
@@ -661,8 +784,8 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 container.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x9fd48a);
-scene.fog = new THREE.Fog(0x9fd48a, 30, 105);
+scene.background = new THREE.Color(0x87bfe8);
+scene.fog = new THREE.Fog(0xa8c8e8, 34, 118);
 const camera = new THREE.PerspectiveCamera(63, innerWidth / innerHeight, 0.1, 400);
 camera.position.set(0, 3.6, 7.4);
 
@@ -690,31 +813,36 @@ function canvasTex(w, h, draw, srgb) {
   return t;
 }
 const pathTex = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#5d7a35'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 500; i++) { g.fillStyle = 'rgba(' + randi(30, 70) + ',' + randi(90, 130) + ',40,0.25)'; g.fillRect(rand(0, w), rand(0, h), rand(2, 7), rand(2, 5)); }
-  g.fillStyle = '#9a7c4f'; g.fillRect(52, 0, 152, h);
-  g.fillStyle = '#8a6c42'; g.fillRect(60, 0, 136, h);
-  for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(60,42,20,' + rand(0.05, 0.22) + ')'; g.beginPath(); g.arc(64 + rand(0, 128), rand(0, h), rand(2, 9), 0, 7); g.fill(); }
-  for (let i = 0; i < 130; i++) { g.fillStyle = 'rgba(230,205,150,' + rand(0.05, 0.18) + ')'; g.beginPath(); g.arc(64 + rand(0, 128), rand(0, h), rand(1, 5), 0, 7); g.fill(); }
-  g.fillStyle = 'rgba(46,74,28,0.85)';
-  for (let x = 0; x < w; x += 8) { g.fillRect(x, 0, 3, rand(4, 12)); g.fillRect(x, h - rand(4, 12), 3, 12); }
-  g.fillStyle = 'rgba(70,100,40,0.9)'; g.fillRect(48, 0, 4, h); g.fillRect(204, 0, 4, h);
+  g.fillStyle = '#6b6259'; g.fillRect(0, 0, w, h);   /* ballast */
+  for (let i = 0; i < 900; i++) { const s = randi(70, 130); g.fillStyle = 'rgba(' + s + ',' + (s - 6) + ',' + (s - 18) + ',' + rand(0.15, 0.4) + ')'; g.fillRect(rand(0, w), rand(0, h), rand(2, 6), rand(2, 5)); }
+  for (const u of [68, 128, 188]) {                  /* 3 tracks: sleepers + twin rails */
+    for (let y = 0; y < h; y += 21) { g.fillStyle = '#4a3a28'; g.fillRect(u - 27, y, 54, 9); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(u - 27, y + 7, 54, 2); }
+    g.fillStyle = '#7d838c'; g.fillRect(u - 22, 0, 6, h); g.fillRect(u + 16, 0, 6, h);
+    g.fillStyle = '#d5d9de'; g.fillRect(u - 21, 0, 3, h); g.fillRect(u + 17, 0, 3, h);
+  }
+  g.fillStyle = 'rgba(240,240,240,0.5)'; g.fillRect(6, 0, 3, h); g.fillRect(w - 9, 0, 3, h);   /* platform edge paint */
 });
 pathTex.wrapS = pathTex.wrapT = THREE.RepeatWrapping;
+pathTex.repeat.set(1, 3);
 const stoneTex = canvasTex(128, 128, (g, w, h) => {
-  g.fillStyle = '#b39d78'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 200; i++) { g.fillStyle = 'rgba(90,70,45,' + rand(0.05, 0.2) + ')'; g.fillRect(rand(0, w), rand(0, h), rand(2, 8), rand(2, 6)); }
-  g.strokeStyle = 'rgba(80,62,38,0.55)'; g.lineWidth = 3;
-  g.strokeRect(10, 10, w - 20, h - 20);
-  g.beginPath(); g.moveTo(30, 90); g.lineTo(52, 58); g.lineTo(74, 84); g.lineTo(96, 52); g.stroke();
-  g.beginPath(); g.arc(64, 38, 11, 0, 7); g.stroke();
+  g.fillStyle = '#e9e9e9'; g.fillRect(0, 0, w, h);   /* train side — light base, livery tints it */
+  g.fillStyle = '#22303e';
+  for (let x = 8; x < w - 14; x += 24) { g.beginPath(); g.roundRect(x, 26, 17, 26, 3); g.fill(); }
+  g.fillStyle = '#ffc93c'; g.fillRect(0, 66, w, 10);
+  g.fillStyle = 'rgba(30,30,30,0.55)'; g.fillRect(0, 108, w, 20);
+  g.strokeStyle = 'rgba(60,60,60,0.4)'; g.lineWidth = 2;
+  for (let x = 32; x < w; x += 32) { g.beginPath(); g.moveTo(x, 84); g.lineTo(x, 108); g.stroke(); }
+  for (let i = 0; i < 120; i++) { g.fillStyle = 'rgba(70,60,50,' + rand(0.03, 0.12) + ')'; g.fillRect(rand(0, w), rand(84, h), rand(2, 7), rand(2, 5)); }
 });
+
 const stripesTex = canvasTex(128, 128, (g, w, h) => {
-  g.fillStyle = '#e07b26'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#26221f';
-  const rows = [[18, 26], [52, 14], [86, 30], [112, 12]];
-  for (const [y, hh] of rows) { g.beginPath(); g.moveTo(0, y); g.lineTo(34, y + hh); g.lineTo(62, y); g.lineTo(96, y + hh); g.lineTo(128, y); g.lineTo(128, y + 9); g.lineTo(98, y + hh + 9); g.lineTo(64, y + 9); g.lineTo(36, y + hh + 9); g.lineTo(0, y + 9); g.fill(); }
+  g.fillStyle = '#f2b21e'; g.fillRect(0, 0, w, h);   /* hazard stripes */
+  g.save(); g.translate(w / 2, h / 2); g.rotate(0.6); g.fillStyle = '#26221f';
+  for (let x = -w; x < w; x += 44) g.fillRect(x, -h, 22, h * 2);
+  g.restore();
+  g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 5; g.strokeRect(2, 2, w - 4, h - 4);
 });
+
 const boxTex = canvasTex(128, 128, (g, w, h) => {
   g.fillStyle = '#7a4fa0'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#8f63b8'; g.fillRect(8, 8, w - 16, h - 16);
@@ -730,6 +858,39 @@ const fallsTex = canvasTex(128, 256, (g, w, h) => {
   for (let i = 0; i < 26; i++) { const x = rand(4, w - 6); g.fillRect(x, rand(-20, h), rand(2, 4), rand(24, 70)); }
 });
 fallsTex.wrapS = fallsTex.wrapT = THREE.RepeatWrapping;
+const buildingTex = canvasTex(128, 256, (g, w, h) => {
+  g.fillStyle = '#c9ccd2'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(90,95,105,' + rand(0.04, 0.12) + ')'; g.fillRect(rand(0, w), rand(0, h), rand(2, 8), rand(2, 6)); }
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) {
+    g.fillStyle = Math.random() < 0.24 ? '#8fa8bc' : '#54626f';
+    g.fillRect(10 + c * 29, 16 + r * 28, 19, 18);
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(10 + c * 29, 16 + r * 28, 19, 5);
+  }
+  g.fillStyle = '#9aa0a8'; g.fillRect(0, 0, w, 8);
+});
+const buildingNightTex = canvasTex(128, 256, (g, w, h) => {
+  g.fillStyle = '#222839'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) {
+    const lit = Math.random();
+    g.fillStyle = lit < 0.55 ? '#ffd98a' : lit < 0.68 ? '#9adcff' : '#12161f';
+    g.fillRect(10 + c * 29, 16 + r * 28, 19, 18);
+  }
+  g.fillStyle = '#39415a'; g.fillRect(0, 0, w, 8);
+});
+function billboardTex(lines, bg, fg) {
+  return canvasTex(256, 104, (g, w, h) => {
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    g.strokeStyle = fg; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = fg; g.font = '900 32px Trebuchet MS'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    lines.forEach((ln, i) => g.fillText(ln, w / 2, h / 2 + (i - (lines.length - 1) / 2) * 36));
+  });
+}
+const BILLBOARDS = [
+  billboardTex(['CITY RUN'], '#141433', '#3fd4c8'),
+  billboardTex(['METRO', 'CAFE'], '#2a1408', '#ffb02e'),
+  billboardTex(['GO! GO!'], '#220a1e', '#ff4fd8'),
+  billboardTex(['NIGHT', 'LINE'], '#0a1a2a', '#7fd4ff')
+];
 function iconTex(emoji, ring) {
   return canvasTex(128, 128, (g, w, h) => {
     g.beginPath(); g.arc(64, 64, 55, 0, 7); g.fillStyle = 'rgba(10,26,14,0.88)'; g.fill();
@@ -738,32 +899,33 @@ function iconTex(emoji, ring) {
   });
 }
 const ICONS = {
-  glider: iconTex('🍃', '#8fd95f'), magnet: iconTex('🧲', '#ff8a75'), multi: iconTex('⭐', '#ffc93c'),
+  glider: iconTex('🚀', '#8fd95f'), magnet: iconTex('🧲', '#ff8a75'), multi: iconTex('⭐', '#ffc93c'),
   sneakers: iconTex('👟', '#7fd4ff'), key: iconTex('🔑', '#7fd4ff'), banana: iconTex('🍌', '#ffc93c')
 };
 
 /* ---------------- SHARED MATERIALS / GEOMETRY ---------------- */
 const M = {
   path: new THREE.MeshStandardMaterial({ map: pathTex, roughness: 1 }),
-  groundSide: new THREE.MeshStandardMaterial({ color: 0x4a6b2c, roughness: 1 }),
+  groundSide: new THREE.MeshStandardMaterial({ color: 0x565b63, roughness: 1 }),
+  concrete: new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.9 }),
   trunk: new THREE.MeshStandardMaterial({ color: 0x6e4a24, roughness: 1 }),
-  leafA: new THREE.MeshStandardMaterial({ color: 0x3f7d2c, roughness: 1 }),
-  leafB: new THREE.MeshStandardMaterial({ color: 0x579c36, roughness: 1 }),
-  leafC: new THREE.MeshStandardMaterial({ color: 0x2c5c22, roughness: 1 }),
+  barrel: new THREE.MeshStandardMaterial({ color: 0x3a6ea5, roughness: 0.7, metalness: 0.3 }),
+  bush: new THREE.MeshStandardMaterial({ color: 0x3f7d2c, roughness: 1 }),
   rock: new THREE.MeshStandardMaterial({ color: 0x8d8d84, roughness: 1, flatShading: true }),
-  stone: new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.95 }),
-  log: new THREE.MeshStandardMaterial({ color: 0x7a5228, roughness: 1 }),
-  logEnd: new THREE.MeshStandardMaterial({ color: 0xc9a15e, roughness: 1 }),
+  stone: new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.6, metalness: 0.2 }),
+  hazard: new THREE.MeshStandardMaterial({ map: stripesTex, roughness: 0.8 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0x1d2a38, metalness: 0.4, roughness: 0.15 }),
+  lamp: new THREE.MeshStandardMaterial({ color: 0xfff2c0, emissive: 0xffedb5, emissiveIntensity: 0.55, roughness: 0.4 }),
+  bldgDay: new THREE.MeshStandardMaterial({ map: buildingTex, roughness: 0.95 }),
+  bldgNight: new THREE.MeshStandardMaterial({ map: buildingNightTex, emissive: 0xffca7a, emissiveMap: buildingNightTex, emissiveIntensity: 0.9, roughness: 0.95 }),
+  neonP: new THREE.MeshStandardMaterial({ color: 0xff4fd8, emissive: 0xff4fd8, emissiveIntensity: 1.4, roughness: 0.5 }),
+  signalRed: new THREE.MeshStandardMaterial({ color: 0xff3b30, emissive: 0xff3b30, emissiveIntensity: 1.8, roughness: 0.4 }),
+  signalGreen: new THREE.MeshStandardMaterial({ color: 0x2eff7a, emissive: 0x2eff7a, emissiveIntensity: 1.6, roughness: 0.4 }),
   gold: new THREE.MeshStandardMaterial({ color: 0xffc93c, metalness: 0.85, roughness: 0.28, emissive: 0x664d00, emissiveIntensity: 0.5 }),
   keyMat: new THREE.MeshStandardMaterial({ color: 0x9fdcff, metalness: 0.7, roughness: 0.25, emissive: 0x1c4d66, emissiveIntensity: 0.7 }),
   box: new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.7 }),
-  banana: new THREE.MeshStandardMaterial({ color: 0xffd83d, roughness: 0.55 }),
-  vine: new THREE.MeshStandardMaterial({ color: 0x3d7a2a, roughness: 1 }),
-  leafGlide: new THREE.MeshStandardMaterial({ color: 0x77d94d, emissive: 0x2f6b0e, emissiveIntensity: 1.15, roughness: 0.7, side: THREE.DoubleSide }),
-  leafGlide2: new THREE.MeshStandardMaterial({ color: 0x55bb38, emissive: 0x256008, emissiveIntensity: 1.05, roughness: 0.7, side: THREE.DoubleSide }),
-  falls: new THREE.MeshBasicMaterial({ map: fallsTex, transparent: true, opacity: 0.75, side: THREE.DoubleSide, depthWrite: false }),
-  tiger: new THREE.MeshStandardMaterial({ map: stripesTex, roughness: 0.9 }),
-  tigerDark: new THREE.MeshStandardMaterial({ color: 0x2b2320, roughness: 1 }),
+  drink: new THREE.MeshStandardMaterial({ color: 0x19b3a6, metalness: 0.3, roughness: 0.3, emissive: 0x0a4d47, emissiveIntensity: 0.6 }),
+  vine: new THREE.MeshStandardMaterial({ color: 0x3c4654, metalness: 0.6, roughness: 0.5 }),
   white: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }),
   black: new THREE.MeshStandardMaterial({ color: 0x1c1a17, roughness: 0.6 })
 };
@@ -785,9 +947,9 @@ function shadowed(root, cast, recv) { root.traverse(o => { if (o.isMesh) { o.cas
 
 /* ---------------- ZONES ---------------- */
 const ZONES = [
-  { name: 'DENSE JUNGLE',     sky: new THREE.Color(0x9fd48a), fog: new THREE.Color(0x8fc97c), hemiSky: 0xcfffc9, hemiGnd: 0x2c4a22, sun: 0xfff2c8, sunI: 1.9, ground: 0x4a6b2c },
-  { name: 'TEMPLE RUINS',     sky: new THREE.Color(0xf2cf8e), fog: new THREE.Color(0xe3bd7d), hemiSky: 0xffe9bd, hemiGnd: 0x5c4a26, sun: 0xffe3a3, sunI: 2.1, ground: 0x77683c },
-  { name: 'WATERFALL CANOPY', sky: new THREE.Color(0x9fd8e8), fog: new THREE.Color(0x93cddd), hemiSky: 0xd6f6ff, hemiGnd: 0x274d42, sun: 0xeafcff, sunI: 1.8, ground: 0x3c6b4a }
+  { name: 'DOWNTOWN',    sky: new THREE.Color(0x87bfe8), fog: new THREE.Color(0xa8c8e8), hemiSky: 0xd8f2ff, hemiGnd: 0x4a5058, sun: 0xfff2c8, sunI: 1.9,  ground: 0x565b63 },
+  { name: 'SUNSET YARD', sky: new THREE.Color(0xffb066), fog: new THREE.Color(0xf2a56b), hemiSky: 0xffd9a8, hemiGnd: 0x5c4632, sun: 0xffbe78, sunI: 2.1,  ground: 0x6b5a4a },
+  { name: 'NEON NIGHT',  sky: new THREE.Color(0x111c36), fog: new THREE.Color(0x16223f), hemiSky: 0x39508a, hemiGnd: 0x141a28, sun: 0x9db8ff, sunI: 0.75, ground: 0x2c3242 }
 ];
 const ZONE_LEN = 550;
 const zoneAt = d => Math.floor(d / ZONE_LEN) % 3;
@@ -796,29 +958,56 @@ const zoneDist = d => d - Math.floor(d / ZONE_LEN) * ZONE_LEN;
 /* ---------------- WORLD SEGMENTS ---------------- */
 const SEG_LEN = 30, SEG_COUNT = 10;
 const segments = [];
-function makeTree(s) {
+function makeBuilding(rng, tall) {
   const g = new THREE.Group();
-  const trunk = mesh(GEO.cyl, M.trunk, 0, 1.6, 0, g); trunk.scale.set(0.55, 3.4, 0.55);
-  const mats = [M.leafA, M.leafB, M.leafC];
-  for (let i = 0; i < 3; i++) {
-    const b = mesh(GEO.ico, mats[i % 3], rand(-0.7, 0.7), 3.6 + i * 0.75, rand(-0.6, 0.6), g);
-    b.scale.setScalar(rand(2.2, 3.4) * s); b.rotation.set(rand(0, 3), rand(0, 3), 0);
+  const w = rand(3.4, 5.2), h = tall ? rand(9, 17) : rand(5, 10), d = rand(4, 7);
+  const body = mesh(GEO.box, M.bldgDay, 0, h / 2, 0, g); body.scale.set(w, h, d);
+  const roof = mesh(GEO.box, M.concrete, 0, h + 0.25, 0, g); roof.scale.set(w + 0.4, 0.5, d + 0.4);
+  if (rng() > 0.5) { const tank = mesh(GEO.cyl, M.trunk, w * 0.25, h + 1.1, 0, g); tank.scale.set(0.9, 1.3, 0.9); }
+  g.userData.body = body;
+  return g;
+}
+function makeLamp() {
+  const g = new THREE.Group();
+  const pole = mesh(GEO.cyl, M.vine, 0, 2.6, 0, g); pole.scale.set(0.09, 5.2, 0.09);
+  const arm = mesh(GEO.box, M.vine, 0, 5.15, -0.5, g); arm.scale.set(0.09, 0.09, 1.1);
+  const head = mesh(GEO.sphere, M.lamp, 0, 5.05, -1.0, g); head.scale.set(0.22, 0.16, 0.3);
+  return g;
+}
+function makeWaterTower() {
+  const g = new THREE.Group();
+  for (const [lx, lz] of [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]]) {
+    const leg = mesh(GEO.cyl, M.trunk, lx, 3, lz, g); leg.scale.set(0.14, 6, 0.14);
   }
+  const tank = mesh(GEO.cyl, M.trunk, 0, 7.4, 0, g); tank.scale.set(3.4, 2.8, 3.4);
+  const cap = mesh(GEO.cone, M.rock, 0, 9.6, 0, g); cap.scale.set(3.8, 1.8, 3.8);
   return g;
 }
-function makePillar() {
+function makeBillboard(tex) {
   const g = new THREE.Group();
-  const base = mesh(GEO.box, M.stone, 0, 0.35, 0, g); base.scale.set(1.5, 0.7, 1.5);
-  const shaft = mesh(GEO.cyl, M.stone, 0, 2.6, 0, g); shaft.scale.set(1.05, 4.4, 1.05);
-  const cap = mesh(GEO.box, M.stone, 0, 5.05, 0, g); cap.scale.set(1.6, 0.6, 1.6);
+  for (const sx of [-2.2, 2.2]) { const p = mesh(GEO.cyl, M.vine, sx, 3.4, 0, g); p.scale.set(0.12, 6.8, 0.12); }
+  const bbMat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.85, roughness: 0.6 });
+  const board = mesh(GEO.plane, bbMat, 0, 7.6, 0.02, g);
+  board.scale.set(6.4, 2.6, 1);
+  const boardB = mesh(GEO.plane, bbMat, 0, 7.6, -0.02, g);
+  boardB.scale.set(6.4, 2.6, 1); boardB.rotation.y = Math.PI;
   return g;
 }
-function makeArch() {
+function makePortal() {
   const g = new THREE.Group();
-  for (const sx of [-3.6, 3.6]) { const p = makePillar(); p.position.x = sx; g.add(p); }
-  const lintel = mesh(GEO.box, M.stone, 0, 5.5, 0, g); lintel.scale.set(9.2, 0.9, 1.7);
-  const vine1 = mesh(GEO.cyl, M.vine, -1.8, 4.4, 0, g); vine1.scale.set(0.07, 2.0, 0.07);
-  const vine2 = mesh(GEO.cyl, M.vine, 2.2, 4.7, 0, g); vine2.scale.set(0.07, 1.4, 0.07);
+  for (const sx of [-5.4, 5.4]) { const p = mesh(GEO.box, M.concrete, sx, 3.4, 0, g); p.scale.set(1.4, 6.8, 1.6); }
+  const top = mesh(GEO.box, M.concrete, 0, 7.1, 0, g); top.scale.set(12.2, 1.2, 1.6);
+  const sign = mesh(GEO.box, M.neonP, 0, 7.1, -0.85, g); sign.scale.set(4.6, 0.7, 0.1);
+  return g;
+}
+function makeGantry() {
+  const g = new THREE.Group();
+  for (const sx of [-5.2, 5.2]) { const p = mesh(GEO.cyl, M.vine, sx, 2.9, 0, g); p.scale.set(0.11, 5.8, 0.11); }
+  const beam = mesh(GEO.box, M.vine, 0, 5.7, 0, g); beam.scale.set(11.4, 0.35, 0.35);
+  for (const lx of [-2.2, 0, 2.2]) {
+    const plate = mesh(GEO.box, M.black, lx, 5.15, 0, g); plate.scale.set(0.7, 0.8, 0.12);
+    const dot = mesh(GEO.sphere, M.signalGreen, lx, 5.15, -0.1, g); dot.scale.setScalar(0.13);
+  }
   return g;
 }
 function buildSegment(idx) {
@@ -828,22 +1017,29 @@ function buildSegment(idx) {
   const sideL = mesh(GEO.plane, M.groundSide, -11.6, -0.02, -SEG_LEN / 2, g);
   sideL.rotation.x = -Math.PI / 2; sideL.scale.set(14, SEG_LEN, 1); sideL.receiveShadow = true;
   const sideR = sideL.clone(); sideR.position.x = 11.6; g.add(sideR);
-  const decor = { trees: [], pillars: [], rocks: [], falls: [], arches: [] };
+  /* platform edge strips */
+  for (const sx of [-5.6, 5.6]) { const st = mesh(GEO.box, M.concrete, sx, 0.09, -SEG_LEN / 2, g); st.scale.set(1.7, 0.18, SEG_LEN); st.receiveShadow = true; }
+  const decor = { bldgs: [], lamps: [], crates: [], fences: [], towers: [], boards_ad: [], portals: [], gantries: [] };
+  const rng0 = mulberry(idx * 991 + 7);
   for (let i = 0; i < 4; i++) {
-    const t = makeTree(rand(0.85, 1.3));
-    t.position.set(i % 2 ? rand(6.4, 10.5) : rand(-10.5, -6.4), 0, -4 - i * 7 + rand(-2, 2));
-    g.add(t); decor.trees.push(t);
-    const p = makePillar();
-    p.position.set(i % 2 ? rand(6.2, 9) : rand(-9, -6.2), 0, -6 - i * 7 + rand(-2, 2));
-    g.add(p); decor.pillars.push(p);
-    const r = mesh(GEO.ico, M.rock, i % 2 ? rand(5.6, 8) : rand(-8, -5.6), 0.3, -9 - i * 6.5, g);
-    r.scale.setScalar(rand(0.8, 1.9)); r.rotation.set(rand(0, 3), rand(0, 3), 0); g.add(r); decor.rocks.push(r);
+    const b = makeBuilding(rng0, i % 2 === 0);
+    b.position.set(i % 2 ? rand(9.5, 13.5) : rand(-13.5, -9.5), 0, -3 - i * 7.5 + rand(-1.5, 1.5));
+    b.rotation.y = i % 2 ? -0.06 : 0.06;
+    g.add(b); decor.bldgs.push(b);
+    const lamp = makeLamp();
+    lamp.position.set(i % 2 ? 6.3 : -6.3, 0, -6 - i * 7.5);
+    if (i % 2) lamp.rotation.y = Math.PI;
+    g.add(lamp); decor.lamps.push(lamp);
+    const crate = mesh(GEO.box, M.trunk, i % 2 ? rand(6.8, 8.6) : rand(-8.6, -6.8), 0.5, -8 - i * 6.8, g);
+    crate.scale.set(rand(0.8, 1.3), rand(0.8, 1.2), rand(0.8, 1.3)); crate.rotation.y = rand(0, 1.2); g.add(crate); decor.crates.push(crate);
   }
-  for (const sx of [-8.6, 8.6]) {
-    const f = mesh(GEO.plane, M.falls, sx, 5.2, -SEG_LEN / 2, g);
-    f.scale.set(4.6, 10.4, 1); f.rotation.y = sx < 0 ? 0.5 : -0.5; g.add(f); decor.falls.push(f);
+  for (const sx of [-6.9, 6.9]) {
+    const f = mesh(GEO.box, M.vine, sx, 0.55, -SEG_LEN / 2, g); f.scale.set(0.08, 1.1, SEG_LEN); g.add(f); decor.fences.push(f);
   }
-  const arch = makeArch(); arch.position.z = -SEG_LEN / 2; g.add(arch); decor.arches.push(arch);
+  const tower = makeWaterTower(); tower.position.set(idx % 2 ? 12.5 : -12.5, 0, -SEG_LEN / 2); g.add(tower); decor.towers.push(tower);
+  const bb = makeBillboard(pick(BILLBOARDS)); bb.position.set(idx % 2 ? -11 : 11, 0, -SEG_LEN / 2); if (idx % 2) bb.rotation.y = Math.PI; g.add(bb); decor.boards_ad.push(bb);
+  const portal = makePortal(); portal.position.z = -SEG_LEN + 1; g.add(portal); decor.portals.push(portal);
+  const gantry = makeGantry(); gantry.position.z = -SEG_LEN / 2; g.add(gantry); decor.gantries.push(gantry);
   scene.add(g);
   const seg = { group: g, decor, start: idx * SEG_LEN, idx };
   g.position.z = -idx * SEG_LEN;
@@ -853,22 +1049,25 @@ function buildSegment(idx) {
 for (let i = 0; i < SEG_COUNT; i++) buildSegment(i);
 function decorateSegment(seg) {
   const zone = zoneAt(seg.start), d = seg.decor, rng = mulberry(seg.start * 7 + 13);
-  for (const t of d.trees) { t.visible = zone !== 1 || rng() > 0.45; t.rotation.y = rng() * 6.28; }
-  for (const p of d.pillars) p.visible = zone === 1;
-  for (const f of d.falls) f.visible = zone === 2;
-  for (const a of d.arches) a.visible = zone === 1 && rng() > 0.4;
-  for (const r of d.rocks) r.visible = true;
+  for (const b of d.bldgs) { b.userData.body.material = zone === 2 ? M.bldgNight : M.bldgDay; b.visible = true; }
+  for (const bb of d.boards_ad) bb.visible = zone === 2;
+  for (const p of d.portals) p.visible = zone === 2 && rng() > 0.25;
+  for (const gt of d.gantries) gt.visible = zone !== 2 || rng() > 0.5;
+  for (const t of d.towers) t.visible = zone !== 2 || rng() > 0.4;
+  for (const l of d.lamps) l.visible = true;
+  for (const c of d.crates) c.visible = rng() > 0.2;
 }
 function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 for (const s of segments) decorateSegment(s);
 
-/* distant canopy backdrop that follows the player */
+/* distant city skyline backdrop that follows the player */
 const backdrop = new THREE.Group(); scene.add(backdrop);
 for (let i = 0; i < 26; i++) {
-  const t = makeTree(rand(1.9, 3.1));
+  const b = makeBuilding(mulberry(i * 31 + 5), true);
   const side = i % 2 ? 1 : -1;
-  t.position.set(side * rand(17, 30), 0, -i * 9 + rand(-4, 4));
-  backdrop.add(t);
+  b.position.set(side * rand(19, 32), 0, -i * 9 + rand(-4, 4));
+  b.scale.setScalar(rand(1.4, 2.2));
+  backdrop.add(b);
 }
 const mistTex = canvasTex(128, 128, (g, w, h) => {
   const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
@@ -882,119 +1081,245 @@ for (let i = 0; i < 10; i++) {
   sp.position.set(rand(-16, 16), rand(2.5, 6), -i * 22); scene.add(sp); mists.push(sp);
 }
 
-/* ---------------- MONKEY ---------------- */
-function buildMonkey(def) {
-  const fur = new THREE.MeshStandardMaterial({ color: def.fur, roughness: 0.85 });
-  const belly = new THREE.MeshStandardMaterial({ color: def.belly, roughness: 0.8 });
+
+/* ---------------- RUNNER ---------------- */
+function buildRunner(def) {
+  /* "Ek dum bhara hua" — a fully layered kit, complete from every side:
+     goggles + strap, scarf ring + drapes, tunic over shirt, belt + buckle,
+     pendant, bracers + fingerless gloves, knee pads + straps, backpack. */
+  const skin = new THREE.MeshStandardMaterial({ color: def.skin, roughness: 0.65 });
+  const tunic = new THREE.MeshStandardMaterial({ color: def.hoodie, roughness: 0.85 });
+  const shirt = new THREE.MeshStandardMaterial({ color: def.tee, roughness: 0.9 });
+  const trim = new THREE.MeshStandardMaterial({ color: def.trim !== undefined ? def.trim : 0xd9a45e, roughness: 0.8 });
+  const scarfM = new THREE.MeshStandardMaterial({ color: def.scarf !== undefined ? def.scarf : 0xc96f3b, roughness: 0.95 });
+  const pants = new THREE.MeshStandardMaterial({ color: def.jeans, roughness: 0.9 });
+  const shoeM = new THREE.MeshStandardMaterial({ color: def.shoes, roughness: 0.6 });
+  const hairM = new THREE.MeshStandardMaterial({ color: def.hair, roughness: 0.95 });
+  const capM = new THREE.MeshStandardMaterial({ color: def.capColor, roughness: 0.8 });
+  const packM = new THREE.MeshStandardMaterial({ color: def.pack, roughness: 0.85 });
+  const beltM = new THREE.MeshStandardMaterial({ color: 0x33383f, roughness: 0.7 });
+  const bracerM = new THREE.MeshStandardMaterial({ color: 0x3a4149, roughness: 0.75 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xa87b3f, metalness: 0.75, roughness: 0.35 });
+  const goldM = new THREE.MeshStandardMaterial({ color: 0xffc93c, metalness: 0.8, roughness: 0.3 });
+  const glassM = new THREE.MeshStandardMaterial({ color: 0xbcd6e2, metalness: 0.2, roughness: 0.08, transparent: true, opacity: 0.85 });
+  const tealM = new THREE.MeshStandardMaterial({ color: 0x1fa8a0, roughness: 0.25 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0xb9c2cc, metalness: 0.8, roughness: 0.35 });
+  const flameM = new THREE.MeshStandardMaterial({ color: 0xffa726, emissive: 0xff6d00, emissiveIntensity: 2.4, roughness: 0.4 });
   const root = new THREE.Group();          /* at feet */
-  const hips = new THREE.Group(); hips.position.y = 0.98; root.add(hips);
-  const torso = mesh(GEO.sphere, fur, 0, 0.18, 0, hips); torso.scale.set(0.62, 0.72, 0.5);
-  const chest = mesh(GEO.sphere, belly, 0, 0.14, -0.16, hips); chest.scale.set(0.44, 0.55, 0.3);
-  const headG = new THREE.Group(); headG.position.y = 0.62; hips.add(headG);
-  const skull = mesh(GEO.sphere, fur, 0, 0.16, 0, headG); skull.scale.set(0.52, 0.5, 0.48);
-  const face = mesh(GEO.sphere, belly, 0, 0.08, -0.17, headG); face.scale.set(0.4, 0.34, 0.3);
-  const snout = mesh(GEO.box, belly, 0, -0.02, -0.34, headG); snout.scale.set(0.3, 0.16, 0.18);
-  const nose = mesh(GEO.sphere, M.tigerDark, 0, 0.03, -0.43, headG); nose.scale.set(0.11, 0.07, 0.06);
+  const hips = new THREE.Group(); hips.position.y = 1.0; root.add(hips);
+  /* pelvis + tunic skirt (wraps the waist) */
+  const pelvis = mesh(GEO.sphere, pants, 0, -0.04, 0, hips); pelvis.scale.set(0.56, 0.4, 0.44);
+  const skirt = mesh(GEO.cyl, tunic, 0, -0.14, 0, hips); skirt.scale.set(0.52, 0.3, 0.46);
+  for (const sx of [-0.17, 0.17]) { const flap = mesh(GEO.box, tunic, sx, -0.26, -0.3, hips); flap.scale.set(0.26, 0.3, 0.08); flap.rotation.x = 0.12; }
+  /* torso: dark shirt, tunic over it, open front flaps with trim */
+  const torso = mesh(GEO.sphere, tunic, 0, 0.24, 0.02, hips); torso.scale.set(0.68, 0.76, 0.56);
+  const chest = mesh(GEO.box, shirt, 0, 0.2, -0.3, hips); chest.scale.set(0.36, 0.5, 0.14);
   for (const sx of [-1, 1]) {
-    const ear = mesh(GEO.sphere, fur, sx * 0.3, 0.24, 0, headG); ear.scale.set(0.17, 0.17, 0.1);
-    const inner = mesh(GEO.sphere, belly, sx * 0.31, 0.24, -0.05, headG); inner.scale.set(0.1, 0.1, 0.05);
-    const eye = mesh(GEO.sphere, M.black, sx * 0.13, 0.18, -0.4, headG); eye.scale.set(0.055, 0.07, 0.04);
-    const brow = mesh(GEO.box, fur, sx * 0.13, 0.3, -0.38, headG); brow.scale.set(0.16, 0.05, 0.05);
+    const flap = mesh(GEO.box, tunic, sx * 0.24, 0.18, -0.3, hips); flap.scale.set(0.2, 0.52, 0.1); flap.rotation.y = -sx * 0.22;
+    const edge = mesh(GEO.box, trim, sx * 0.155, 0.18, -0.35, hips); edge.scale.set(0.045, 0.52, 0.05); edge.rotation.y = -sx * 0.22;
+    const pad = mesh(GEO.sphere, tunic, sx * 0.46, 0.48, 0, hips); pad.scale.set(0.2, 0.14, 0.2);
+    const padTrim = mesh(GEO.box, trim, sx * 0.46, 0.42, 0, hips); padTrim.scale.set(0.21, 0.05, 0.21);
+  }
+  const collar = mesh(GEO.torus, trim, 0, 0.56, 0, hips); collar.scale.set(0.3, 0.3, 0.3); collar.rotation.x = Math.PI / 2 - 0.25;
+  /* belt — full ring + square buckle + loops */
+  const belt = mesh(GEO.cyl, beltM, 0, -0.05, 0, hips); belt.scale.set(0.55, 0.15, 0.48);
+  const buckle = mesh(GEO.box, brass, 0, -0.05, -0.47, hips); buckle.scale.set(0.22, 0.15, 0.05);
+  const buckleIn = mesh(GEO.box, beltM, 0, -0.05, -0.5, hips); buckleIn.scale.set(0.13, 0.08, 0.02);
+  for (const sx of [-0.5, 0.5]) { const loop = mesh(GEO.box, beltM, sx, -0.05, 0, hips); loop.scale.set(0.05, 0.17, 0.5); }
+  const beltBack = mesh(GEO.box, brass, 0, -0.05, 0.47, hips); beltBack.scale.set(0.14, 0.1, 0.04);
+  /* pendant on a cord */
+  const cord = mesh(GEO.torus, beltM, 0, 0.42, -0.3, hips); cord.scale.set(0.17, 0.2, 0.17); cord.rotation.x = 0.5;
+  const pendant = mesh(GEO.sphere, brass, 0, 0.24, -0.4, hips); pendant.scale.set(0.07, 0.09, 0.04);
+  /* scarf — full ring around the neck + front knot + front & back drapes */
+  const scarf = mesh(GEO.torus, scarfM, 0, 0.6, 0, hips); scarf.scale.set(0.34, 0.34, 0.34); scarf.rotation.x = Math.PI / 2 - 0.12;
+  const knot = mesh(GEO.sphere, scarfM, 0.1, 0.52, -0.3, hips); knot.scale.set(0.13, 0.11, 0.11);
+  const drapeF = mesh(GEO.box, scarfM, 0.13, 0.32, -0.34, hips); drapeF.scale.set(0.17, 0.34, 0.06); drapeF.rotation.x = 0.1;
+  const drapeB = mesh(GEO.box, scarfM, -0.05, 0.3, 0.34, hips); drapeB.scale.set(0.2, 0.4, 0.06); drapeB.rotation.x = -0.08; drapeB.rotation.z = 0.06;
+  /* backpack — body, flap, bedroll, side pouches, straps (back view matters) */
+  const packG = new THREE.Group(); packG.position.set(0, 0.28, 0.34); hips.add(packG);
+  const packBody = mesh(GEO.box, packM, 0, 0, 0, packG); packBody.scale.set(0.54, 0.64, 0.26);
+  const packFlap = mesh(GEO.box, trim, 0, 0.18, 0.03, packG); packFlap.scale.set(0.56, 0.22, 0.29);
+  const roll = mesh(GEO.cyl, scarfM, 0, 0.44, 0, packG); roll.rotation.z = Math.PI / 2; roll.scale.set(0.13, 0.56, 0.13);
+  for (const sx of [-0.33, 0.33]) { const pouch = mesh(GEO.box, packM, sx, -0.1, 0.02, packG); pouch.scale.set(0.13, 0.24, 0.2); }
+  const packPocket = mesh(GEO.box, packM, 0, -0.12, 0.15, packG); packPocket.scale.set(0.34, 0.26, 0.05);
+  for (const sx of [-0.2, 0.2]) { const strap = mesh(GEO.box, packM, sx, 0.3, -0.32, hips); strap.scale.set(0.09, 0.54, 0.05); }
+  /* head */
+  const headG = new THREE.Group(); headG.position.y = 0.7; hips.add(headG);
+  const skull = mesh(GEO.sphere, skin, 0, 0.18, 0, headG); skull.scale.set(0.5, 0.54, 0.48);
+  for (const sx of [-1, 1]) {
+    const ear = mesh(GEO.sphere, skin, sx * 0.26, 0.16, 0, headG); ear.scale.set(0.09, 0.11, 0.07);
+    const white = mesh(GEO.sphere, M.white, sx * 0.13, 0.22, -0.4, headG); white.scale.set(0.085, 0.1, 0.05);
+    const iris = mesh(GEO.sphere, tealM, sx * 0.13, 0.21, -0.44, headG); iris.scale.set(0.055, 0.07, 0.03);
+    const pupil = mesh(GEO.sphere, M.black, sx * 0.13, 0.21, -0.465, headG); pupil.scale.set(0.03, 0.042, 0.02);
+    const glint = mesh(GEO.sphere, M.white, sx * 0.115, 0.26, -0.475, headG); glint.scale.setScalar(0.018);
+    const brow = mesh(GEO.box, hairM, sx * 0.13, 0.35, -0.4, headG); brow.scale.set(0.15, 0.04, 0.04);
+  }
+  const nose = mesh(GEO.sphere, skin, 0, 0.12, -0.46, headG); nose.scale.set(0.07, 0.09, 0.07);
+  const mouth = mesh(GEO.box, M.black, 0, -0.02, -0.44, headG); mouth.scale.set(0.13, 0.028, 0.02);
+  /* hair / headwear */
+  let pony = null;
+  const hs = def.hairStyle;
+  function hairDome(scaleY) {
+    const dome = mesh(GEO.sphere, hairM, 0, 0.32, 0.03, headG); dome.scale.set(0.53, scaleY || 0.4, 0.5);
+    const fringe = mesh(GEO.box, hairM, 0, 0.36, -0.38, headG); fringe.scale.set(0.46, 0.15, 0.12);
+    const back = mesh(GEO.box, hairM, 0, 0.18, 0.42, headG); back.scale.set(0.48, 0.3, 0.12);
+    return dome;
+  }
+  function spikes(n, big) {
+    for (let i = 0; i < n; i++) {
+      const a = (i / (n - 1) - 0.5) * 1.5;
+      const sp = mesh(GEO.cone, hairM, Math.sin(a) * 0.3, 0.52 + Math.cos(a) * 0.06, 0.05 - Math.abs(a) * 0.08, headG);
+      sp.scale.set(0.14, big ? 0.36 : 0.28, 0.14); sp.rotation.z = -a * 0.7; sp.rotation.x = -0.15;
+    }
+    const backSpike = mesh(GEO.cone, hairM, 0, 0.42, 0.34, headG); backSpike.scale.set(0.15, 0.3, 0.15); backSpike.rotation.x = 0.8;
+  }
+  function goggles() {
+    const strap = mesh(GEO.torus, beltM, 0, 0.3, 0, headG); strap.scale.set(0.5, 0.5, 0.5); strap.rotation.x = Math.PI / 2 - 0.18;
+    for (const sx of [-1, 1]) {
+      const frame = mesh(GEO.cyl, brass, sx * 0.14, 0.38, -0.4, headG); frame.rotation.x = Math.PI / 2 - 0.35; frame.scale.set(0.13, 0.07, 0.13);
+      const lens = mesh(GEO.cyl, glassM, sx * 0.145, 0.395, -0.43, headG); lens.rotation.x = Math.PI / 2 - 0.35; lens.scale.set(0.105, 0.03, 0.105);
+      const buckleS = mesh(GEO.box, brass, sx * 0.27, 0.32, -0.3, headG); buckleS.scale.set(0.07, 0.09, 0.07);
+    }
+    const bridge = mesh(GEO.box, brass, 0, 0.38, -0.42, headG); bridge.scale.set(0.12, 0.05, 0.05);
+  }
+  if (hs === 'goggles') { hairDome(0.38); spikes(5, true); goggles(); }
+  else if (hs === 'capBack' || hs === 'capFwd') {
+    hairDome(0.3);
+    const dome = mesh(GEO.sphere, capM, 0, 0.4, 0, headG); dome.scale.set(0.54, 0.3, 0.51);
+    const brim = mesh(GEO.box, capM, 0, 0.35, hs === 'capBack' ? 0.54 : -0.54, headG); brim.scale.set(0.42, 0.05, 0.28);
+    const strapB = mesh(GEO.box, capM, 0, 0.3, 0.44, headG); strapB.scale.set(0.3, 0.08, 0.06);
+    const btn = mesh(GEO.sphere, capM, 0, 0.58, 0, headG); btn.scale.setScalar(0.09);
+  } else if (hs === 'beanie') {
+    hairDome(0.3);
+    const dome = mesh(GEO.sphere, capM, 0, 0.38, 0, headG); dome.scale.set(0.55, 0.34, 0.52);
+    const band = mesh(GEO.cyl, capM, 0, 0.28, 0, headG); band.scale.set(0.54, 0.13, 0.54);
+  } else if (hs === 'hair') { hairDome(0.42); spikes(3, false); }
+  else if (hs === 'spiky') { hairDome(0.36); spikes(5, true); }
+  else if (hs === 'mohawk') {
+    const dome = mesh(GEO.sphere, hairM, 0, 0.3, 0, headG); dome.scale.set(0.5, 0.34, 0.47);
+    const hawk = mesh(GEO.box, hairM, 0, 0.54, 0, headG); hawk.scale.set(0.13, 0.32, 0.58);
+    const backH = mesh(GEO.box, hairM, 0, 0.2, 0.42, headG); backH.scale.set(0.46, 0.28, 0.12);
+  } else if (hs === 'pony') {
+    hairDome(0.42);
+    pony = new THREE.Group(); pony.position.set(0, 0.38, 0.32); headG.add(pony);
+    const tail = mesh(GEO.cyl, hairM, 0, -0.3, 0.12, pony); tail.scale.set(0.16, 0.74, 0.16); tail.rotation.x = 0.35;
+    const tip = mesh(GEO.sphere, hairM, 0, -0.64, 0.27, pony); tip.scale.setScalar(0.14);
+    const tie = mesh(GEO.sphere, capM, 0, -0.02, 0.02, pony); tie.scale.setScalar(0.1);
+  } else if (hs === 'bun') {
+    hairDome(0.42);
+    const bun = mesh(GEO.sphere, hairM, 0, 0.58, 0.18, headG); bun.scale.setScalar(0.24);
+  } else if (hs === 'long') {
+    hairDome(0.44);
+    const back = mesh(GEO.box, hairM, 0, -0.08, 0.32, headG); back.scale.set(0.56, 0.7, 0.16);
+    for (const sx of [-0.3, 0.3]) { const side = mesh(GEO.box, hairM, sx, 0.02, 0.1, headG); side.scale.set(0.12, 0.5, 0.3); }
   }
   /* accessories */
-  const acc = new THREE.Group(); headG.add(acc);
-  if (def.acc === 'leaf') { const l = mesh(GEO.cone, M.leafB, 0.1, 0.48, 0, acc); l.scale.set(0.3, 0.34, 0.12); l.rotation.z = -0.5; }
-  if (def.acc === 'flower') { for (let i = 0; i < 5; i++) { const p = mesh(GEO.sphere, new THREE.MeshStandardMaterial({ color: 0xff7eb0, roughness: 0.6 }), 0.26 + Math.cos(i * 1.26) * 0.07, 0.34 + Math.sin(i * 1.26) * 0.07, -0.1, acc); p.scale.setScalar(0.09); } }
-  if (def.acc === 'crown') { const cr = mesh(GEO.cyl, M.gold, 0, 0.46, 0, acc); cr.scale.set(0.34, 0.2, 0.34); for (let i = 0; i < 4; i++) { const sp = mesh(GEO.cone, M.gold, Math.cos(i * 1.57) * 0.15, 0.6, Math.sin(i * 1.57) * 0.15, acc); sp.scale.set(0.09, 0.16, 0.09); } }
-  if (def.acc === 'bandana') { const b = mesh(GEO.sphere, new THREE.MeshStandardMaterial({ color: 0xd23b2e, roughness: 0.8 }), 0, 0.3, 0.02, acc); b.scale.set(0.53, 0.22, 0.49); }
-  if (def.acc === 'cap') { const cp = mesh(GEO.sphere, M.gold, 0, 0.32, 0, acc); cp.scale.set(0.54, 0.24, 0.5); const brim = mesh(GEO.box, M.gold, 0, 0.3, -0.42, acc); brim.scale.set(0.44, 0.05, 0.24); }
-  function limb(x, y, parent, upperLen, lowerLen, r) {
+  if (def.acc === 'phones') {
+    const band = mesh(GEO.torus, M.black, 0, 0.32, 0, headG); band.scale.set(0.52, 0.52, 0.52); band.rotation.x = 0.35;
+    for (const sx of [-1, 1]) { const cup = mesh(GEO.cyl, M.black, sx * 0.28, 0.18, 0, headG); cup.rotation.z = Math.PI / 2; cup.scale.set(0.17, 0.1, 0.17); }
+  }
+  if (def.acc === 'shades') { const sh = mesh(GEO.box, M.black, 0, 0.22, -0.45, headG); sh.scale.set(0.44, 0.11, 0.06); const arm = mesh(GEO.box, M.black, 0, 0.24, 0.1, headG); arm.scale.set(0.46, 0.04, 0.5); }
+  /* limbs — sleeves with trim cuffs, bracers, fingerless gloves; loose pants, strapped knee pads */
+  function limb(x, y, parent, kind) {
     const g = new THREE.Group(); g.position.set(x, y, 0); parent.add(g);
-    const up = mesh(GEO.sphere, fur, 0, -upperLen / 2, 0, g); up.scale.set(r, upperLen, r);
-    const low = new THREE.Group(); low.position.y = -upperLen; g.add(low);
-    const lw = mesh(GEO.sphere, fur, 0, -lowerLen / 2, 0, low); lw.scale.set(r * 0.85, lowerLen, r * 0.85);
+    const low = new THREE.Group();
+    if (kind === 'arm') {
+      const up = mesh(GEO.sphere, tunic, 0, -0.2, 0, g); up.scale.set(0.15, 0.42, 0.15);
+      const cuff = mesh(GEO.cyl, trim, 0, -0.4, 0, g); cuff.scale.set(0.16, 0.09, 0.16);
+      low.position.y = -0.42; g.add(low);
+      const br = mesh(GEO.cyl, bracerM, 0, -0.16, 0, low); br.scale.set(0.145, 0.34, 0.145);
+      const brStrap = mesh(GEO.box, beltM, 0, -0.1, 0, low); brStrap.scale.set(0.3, 0.06, 0.3);
+      const hand = mesh(GEO.sphere, bracerM, 0, -0.4, 0, low); hand.scale.set(0.11, 0.13, 0.11);
+      const fingers = mesh(GEO.sphere, skin, 0, -0.47, -0.03, low); fingers.scale.set(0.09, 0.07, 0.09);
+    } else {
+      const up = mesh(GEO.sphere, pants, 0, -0.23, 0, g); up.scale.set(0.19, 0.48, 0.19);
+      low.position.y = -0.46; g.add(low);
+      const lw = mesh(GEO.sphere, pants, 0, -0.2, 0, low); lw.scale.set(0.16, 0.44, 0.16);
+      const pad = mesh(GEO.sphere, bracerM, 0, -0.06, -0.13, low); pad.scale.set(0.17, 0.19, 0.1);
+      const btn = mesh(GEO.sphere, goldM, 0, -0.06, -0.21, low); btn.scale.setScalar(0.05);
+      const strap = mesh(GEO.torus, beltM, 0, -0.06, 0, low); strap.scale.set(0.17, 0.17, 0.17); strap.rotation.x = Math.PI / 2;
+      const cuffA = mesh(GEO.cyl, pants, 0, -0.4, 0, low); cuffA.scale.set(0.15, 0.1, 0.15);
+      const shoe = mesh(GEO.box, shoeM, 0, -0.48, -0.06, low); shoe.scale.set(0.18, 0.11, 0.34);
+      const sole = mesh(GEO.box, M.black, 0, -0.53, -0.05, low); sole.scale.set(0.19, 0.04, 0.36);
+      const toe = mesh(GEO.sphere, shoeM, 0, -0.47, -0.22, low); toe.scale.set(0.16, 0.09, 0.12);
+    }
     return { g, low };
   }
-  const armL = limb(-0.42, 0.42, hips, 0.4, 0.38, 0.13);
-  const armR = limb(0.42, 0.42, hips, 0.4, 0.38, 0.13);
-  const handL = mesh(GEO.sphere, belly, 0, -0.42, 0, armL.low); handL.scale.setScalar(0.13);
-  const handR = mesh(GEO.sphere, belly, 0, -0.42, 0, armR.low); handR.scale.setScalar(0.13);
-  const legL = limb(-0.2, -0.08, hips, 0.42, 0.4, 0.15);
-  const legR = limb(0.2, -0.08, hips, 0.42, 0.4, 0.15);
-  const footL = mesh(GEO.box, belly, 0, -0.44, -0.06, legL.low); footL.scale.set(0.16, 0.09, 0.3);
-  const footR = mesh(GEO.box, belly, 0, -0.44, -0.06, legR.low); footR.scale.set(0.16, 0.09, 0.3);
-  /* tail: 3 chained segments */
-  const tailSegs = []; let tailParent = hips, tx = 0, ty = 0.05, tz = 0.26;
-  for (let i = 0; i < 3; i++) {
-    const tg = new THREE.Group(); tg.position.set(tx, ty, tz); tailParent.add(tg);
-    const tm = mesh(GEO.sphere, fur, 0, 0, 0.22, tg); tm.scale.set(0.09, 0.09, 0.5);
-    tailSegs.push(tg); tailParent = tg; tx = 0; ty = 0.06; tz = 0.4;
-  }
+  const armL = limb(-0.46, 0.46, hips, 'arm');
+  const armR = limb(0.46, 0.46, hips, 'arm');
+  const legL = limb(-0.21, -0.08, hips, 'leg');
+  const legR = limb(0.21, -0.08, hips, 'leg');
   /* board (hidden until riding) */
   const boardG = new THREE.Group(); boardG.position.y = 0.06; root.add(boardG);
   const deck = mesh(GEO.box, M.white, 0, 0, 0, boardG); deck.scale.set(0.62, 0.07, 1.35);
   const noseB = mesh(GEO.box, M.white, 0, 0.05, -0.72, boardG); noseB.scale.set(0.62, 0.07, 0.2); noseB.rotation.x = -0.4;
   boardG.visible = false;
-  /* glider leaf (hidden until flying) */
-  const glideG = new THREE.Group(); glideG.position.y = 2.35; root.add(glideG);
-  const leaf = mesh(GEO.cone, M.leafGlide, 0, 0, 0, glideG); leaf.scale.set(1.7, 0.16, 2.3); leaf.rotation.x = Math.PI;
-  const leaf2 = mesh(GEO.cone, M.leafGlide2, 0, -0.05, 0.2, glideG); leaf2.scale.set(1.3, 0.14, 1.8); leaf2.rotation.x = Math.PI;
-  for (const sx of [-0.3, 0.3]) { const vine = mesh(GEO.cyl, M.vine, sx, -0.42, 0, glideG); vine.scale.set(0.035, 0.85, 0.035); }
-  glideG.visible = false;
+  /* jetpack (hidden until flying) */
+  const jetG = new THREE.Group(); jetG.position.set(0, 1.38, 0.4); root.add(jetG);
+  const flames = [];
+  for (const sx of [-0.15, 0.15]) {
+    const tank = mesh(GEO.cyl, steel, sx, 0, 0, jetG); tank.scale.set(0.17, 0.58, 0.17);
+    const cap = mesh(GEO.cone, steel, sx, 0.36, 0, jetG); cap.scale.set(0.16, 0.2, 0.16);
+    const fl = mesh(GEO.cone, flameM, sx, -0.5, 0, jetG); fl.scale.set(0.13, 0.42, 0.13); fl.rotation.x = Math.PI;
+    flames.push(fl);
+  }
+  const jetBand = mesh(GEO.box, M.black, 0, 0.05, 0, jetG); jetBand.scale.set(0.44, 0.14, 0.3);
+  jetG.visible = false;
   shadowed(root, true, false);
   root.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  return { root, hips, headG, armL, armR, legL, legR, tailSegs, boardG, boardDeck: [deck, noseB], glideG, furMat: fur };
+  return { root, hips, headG, armL, armR, legL, legR, packG, pony, boardG, boardDeck: [deck, noseB], jetG, flames };
 }
-let monkey = null, monkeyDef = null;
-function setMonkey(id) {
-  const def = CHARACTERS.find(c => c.id === id) || CHARACTERS[0];
-  if (monkey) { scene.remove(monkey.root); }
-  monkeyDef = def; monkey = buildMonkey(def);
-  scene.add(monkey.root);
+let runner = null, runnerDef = null;
+function setRunner(id) {
+  let def = CHARACTERS.find(c => c.id === id) || CHARACTERS[0];
+  if (id === SAVE.charSel) def = currentCharDef();
+  if (runner) { scene.remove(runner.root); }
+  runnerDef = def; runner = buildRunner(def);
+  scene.add(runner.root);
   applyBoardSkin();
 }
 function applyBoardSkin() {
-  if (!monkey) return;
-  const b = BOARDS.find(x => x.id === SAVE.boardSel) || BOARDS[0];
-  const mat = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.6 });
-  const trim = new THREE.MeshStandardMaterial({ color: b.trim, roughness: 0.6 });
-  monkey.boardDeck[0].material = mat; monkey.boardDeck[1].material = trim;
+  if (!runner) return;
+  const b = currentBoard();
+  const mat = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.55 });
+  const trim = new THREE.MeshStandardMaterial({ color: b.trim, roughness: 0.55 });
+  runner.boardDeck[0].material = mat; runner.boardDeck[1].material = trim;
 }
 
-/* monkey pose/animation state */
+/* runner pose/animation state */
 const pose = { runPhase: 0, slideT: 0, stumbleT: 0, crashT: 0, dead: false };
-function animateMonkey(dt, speed, grounded, sliding, flying, laneLean) {
-  const m = monkey, t = pose;
+function animateRunner(dt, speed, grounded, sliding, flying, laneLean) {
+  const m = runner, t = pose;
   t.runPhase += dt * (4.4 + speed * 0.62);
   const ph = t.runPhase;
   const runAmt = grounded && !sliding && !flying ? 1 : 0;
   const sw = Math.sin(ph), sw2 = Math.sin(ph + Math.PI);
   /* legs */
   const legSwing = 0.95 * runAmt, kneeBend = 0.55 * runAmt;
-  m.legL.g.rotation.x = lerp(m.legL.g.rotation.x, sw * legSwing + (flying ? -0.5 : !grounded ? -0.65 : 0), 0.55);
-  m.legR.g.rotation.x = lerp(m.legR.g.rotation.x, sw2 * legSwing + (flying ? 0.35 : !grounded ? 0.3 : 0), 0.55);
-  m.legL.low.rotation.x = lerp(m.legL.low.rotation.x, Math.max(0, -sw) * kneeBend + (flying ? 0.7 : !grounded ? 0.9 : 0), 0.5);
-  m.legR.low.rotation.x = lerp(m.legR.low.rotation.x, Math.max(0, -sw2) * kneeBend + (flying ? 0.25 : !grounded ? 0.35 : 0), 0.5);
-  /* arms swing opposite, with lag (overlap) */
-  m.armL.g.rotation.x = lerp(m.armL.g.rotation.x, sw2 * 0.85 * runAmt + (flying ? -2.6 : !grounded ? -0.7 : 0), 0.4);
-  m.armR.g.rotation.x = lerp(m.armR.g.rotation.x, sw * 0.85 * runAmt + (flying ? -2.6 : !grounded ? -0.4 : 0), 0.4);
-  m.armL.low.rotation.x = lerp(m.armL.low.rotation.x, -0.7 * runAmt - 0.15, 0.4);
-  m.armR.low.rotation.x = lerp(m.armR.low.rotation.x, -0.7 * runAmt - 0.15, 0.4);
-  m.armL.g.rotation.z = lerp(m.armL.g.rotation.z, flying ? -0.55 : 0.16, 0.3);
-  m.armR.g.rotation.z = lerp(m.armR.g.rotation.z, flying ? 0.55 : -0.16, 0.3);
+  m.legL.g.rotation.x = lerp(m.legL.g.rotation.x, sw * legSwing + (flying ? -0.35 : !grounded ? -0.65 : 0), 0.55);
+  m.legR.g.rotation.x = lerp(m.legR.g.rotation.x, sw2 * legSwing + (flying ? 0.3 : !grounded ? 0.3 : 0), 0.55);
+  m.legL.low.rotation.x = lerp(m.legL.low.rotation.x, Math.max(0, -sw) * kneeBend + (flying ? 0.55 : !grounded ? 0.9 : 0), 0.5);
+  m.legR.low.rotation.x = lerp(m.legR.low.rotation.x, Math.max(0, -sw2) * kneeBend + (flying ? 0.2 : !grounded ? 0.35 : 0), 0.5);
+  /* arms swing opposite; flying = holding the jetpack straps */
+  m.armL.g.rotation.x = lerp(m.armL.g.rotation.x, flying ? 0.45 : sw2 * 0.9 * runAmt + (!grounded ? -0.7 : 0), 0.4);
+  m.armR.g.rotation.x = lerp(m.armR.g.rotation.x, flying ? 0.45 : sw * 0.9 * runAmt + (!grounded ? -0.4 : 0), 0.4);
+  m.armL.low.rotation.x = lerp(m.armL.low.rotation.x, flying ? -0.5 : -0.75 * runAmt - 0.15, 0.4);
+  m.armR.low.rotation.x = lerp(m.armR.low.rotation.x, flying ? -0.5 : -0.75 * runAmt - 0.15, 0.4);
+  m.armL.g.rotation.z = lerp(m.armL.g.rotation.z, flying ? 0.3 : 0.14, 0.3);
+  m.armR.g.rotation.z = lerp(m.armR.g.rotation.z, flying ? -0.3 : -0.14, 0.3);
   /* body */
   const bob = grounded && !sliding ? Math.abs(Math.cos(ph)) * 0.075 : 0;
-  m.hips.position.y = lerp(m.hips.position.y, 0.98 + bob - (sliding ? 0.52 : 0), 0.5);
-  m.hips.rotation.x = lerp(m.hips.rotation.x, sliding ? 0.95 : flying ? 0.25 : 0.14, 0.35);
+  m.hips.position.y = lerp(m.hips.position.y, 1.0 + bob - (sliding ? 0.52 : 0), 0.5);
+  m.hips.rotation.x = lerp(m.hips.rotation.x, sliding ? 0.95 : flying ? 0.18 : 0.14, 0.35);
   m.hips.rotation.z = lerp(m.hips.rotation.z, laneLean * 0.35, 0.3);
-  m.headG.rotation.x = lerp(m.headG.rotation.x, sliding ? -0.7 : -0.08, 0.3);
+  m.headG.rotation.x = lerp(m.headG.rotation.x, sliding ? -0.7 : -0.06, 0.3);
   m.headG.rotation.y = lerp(m.headG.rotation.y, laneLean * 0.5, 0.3);
-  /* tail lags behind the stride */
-  for (let i = 0; i < 3; i++) {
-    const tg = m.tailSegs[i];
-    tg.rotation.y = Math.sin(ph * 0.5 - i * 0.7) * 0.28;
-    tg.rotation.x = -0.25 + Math.sin(ph - i * 0.8) * 0.12 + (flying ? -0.3 : 0);
-  }
+  /* ponytail + backpack sway, jetpack flames */
+  if (m.pony) { m.pony.rotation.x = 0.15 + Math.sin(ph * 0.5) * 0.16 + (flying ? 0.4 : 0); m.pony.rotation.z = Math.sin(ph * 0.35) * 0.1; }
+  m.packG.rotation.z = Math.sin(ph * 0.5) * 0.05;
+  m.packG.visible = !flying;
+  m.jetG.visible = !!flying;
+  if (flying) { const f = 0.75 + Math.abs(Math.sin(ph * 2.6)) * 0.55; m.flames[0].scale.set(0.13, 0.42 * f, 0.13); m.flames[1].scale.set(0.13, 0.42 * (1.35 - f * 0.5), 0.13); m.jetG.rotation.z = Math.sin(ph * 0.35) * 0.06; }
   /* root tilt for slide / crash */
   let targetRX = 0;
   if (sliding) targetRX = 0.5;
@@ -1002,47 +1327,88 @@ function animateMonkey(dt, speed, grounded, sliding, flying, laneLean) {
   m.root.rotation.x = lerp(m.root.rotation.x, targetRX, 0.4);
   if (t.stumbleT > 0) { m.root.rotation.z = Math.sin(t.stumbleT * 40) * 0.13 * t.stumbleT; }
   else m.root.rotation.z = lerp(m.root.rotation.z, -laneLean * 0.22, 0.3);
-  m.glideG.visible = !!flying;
-  if (flying) { m.glideG.rotation.z = Math.sin(ph * 0.35) * 0.09; m.glideG.rotation.x = 0.12 + Math.sin(ph * 0.5) * 0.05; }
 }
 
-/* ---------------- TIGER (chaser) ---------------- */
-function buildTiger() {
+
+/* ---------------- GUARD (chaser) + dog ---------------- */
+function buildGuard() {
+  const uniform = new THREE.MeshStandardMaterial({ color: 0x2a4a73, roughness: 0.85 });
+  const trouser = new THREE.MeshStandardMaterial({ color: 0x1f2735, roughness: 0.9 });
+  const skin = new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.65 });
+  const silver = new THREE.MeshStandardMaterial({ color: 0xd7dee8, metalness: 0.6, roughness: 0.35 });
   const g = new THREE.Group();
-  const body = mesh(GEO.sphere, M.tiger, 0, 0.78, 0, g); body.scale.set(0.72, 0.66, 1.7);
-  const headG = new THREE.Group(); headG.position.set(0, 1.05, -1.05); g.add(headG);
-  const skull = mesh(GEO.sphere, M.tiger, 0, 0, 0, headG); skull.scale.set(0.56, 0.5, 0.52);
-  const snout = mesh(GEO.box, M.white, 0, -0.14, -0.3, headG); snout.scale.set(0.34, 0.2, 0.3);
-  const nose = mesh(GEO.sphere, M.tigerDark, 0, -0.08, -0.46, headG); nose.scale.set(0.1, 0.07, 0.06);
-  for (const sx of [-1, 1]) {
-    const ear = mesh(GEO.sphere, M.tiger, sx * 0.26, 0.3, 0.05, headG); ear.scale.set(0.15, 0.15, 0.08);
-    const eye = mesh(GEO.sphere, M.black, sx * 0.15, 0.08, -0.42, headG); eye.scale.set(0.06, 0.06, 0.04);
+  const hips = new THREE.Group(); hips.position.y = 0.98; g.add(hips);
+  const torso = mesh(GEO.sphere, uniform, 0, 0.22, 0, hips); torso.scale.set(0.66, 0.74, 0.54);
+  const stripe = mesh(GEO.box, silver, 0, 0.32, 0.27, hips); stripe.scale.set(0.58, 0.1, 0.05);   /* reflective band — reads from behind */
+  const belt = mesh(GEO.cyl, M.black, 0, -0.16, 0, hips); belt.scale.set(0.5, 0.12, 0.42);
+  const badge = mesh(GEO.box, M.gold, -0.2, 0.34, -0.3, hips); badge.scale.set(0.11, 0.13, 0.04);
+  const headG = new THREE.Group(); headG.position.y = 0.68; hips.add(headG);
+  const skull = mesh(GEO.sphere, skin, 0, 0.16, 0, headG); skull.scale.set(0.48, 0.5, 0.46);
+  const mous = mesh(GEO.box, M.black, 0, 0.02, -0.42, headG); mous.scale.set(0.26, 0.06, 0.05);   /* moustache */
+  for (const sx of [-1, 1]) { const eye = mesh(GEO.sphere, M.black, sx * 0.12, 0.18, -0.4, headG); eye.scale.set(0.045, 0.055, 0.035); }
+  /* peaked cap */
+  const capTop = mesh(GEO.cyl, uniform, 0, 0.42, 0, headG); capTop.scale.set(0.5, 0.16, 0.5);
+  const capBand = mesh(GEO.cyl, M.black, 0, 0.33, 0, headG); capBand.scale.set(0.49, 0.09, 0.49);
+  const brim = mesh(GEO.box, M.black, 0, 0.34, -0.48, headG); brim.scale.set(0.44, 0.04, 0.26);
+  const capBadge = mesh(GEO.sphere, M.gold, 0, 0.36, -0.47, headG); capBadge.scale.setScalar(0.07);
+  function limb(x, y, upMat, lowMat, endMat, upperLen, lowerLen, r, shoe) {
+    const lg = new THREE.Group(); lg.position.set(x, y, 0); hips.add(lg);
+    const up = mesh(GEO.sphere, upMat, 0, -upperLen / 2, 0, lg); up.scale.set(r, upperLen, r);
+    const low = new THREE.Group(); low.position.y = -upperLen; lg.add(low);
+    const lw = mesh(GEO.sphere, lowMat, 0, -lowerLen / 2, 0, low); lw.scale.set(r * 0.85, lowerLen, r * 0.85);
+    if (shoe) { const sh = mesh(GEO.box, endMat, 0, -lowerLen - 0.03, -0.05, low); sh.scale.set(0.16, 0.09, 0.3); }
+    else { const hd = mesh(GEO.sphere, endMat, 0, -lowerLen - 0.02, 0, low); hd.scale.setScalar(0.11); }
+    return { g: lg, low };
   }
-  const legs = [];
-  for (const [lx, lz] of [[-0.3, -0.55], [0.3, -0.55], [-0.3, 0.6], [0.3, 0.6]]) {
-    const lg = new THREE.Group(); lg.position.set(lx, 0.62, lz); g.add(lg);
-    const seg = mesh(GEO.sphere, M.tiger, 0, -0.3, 0, lg); seg.scale.set(0.17, 0.62, 0.17);
-    const paw = mesh(GEO.box, M.white, 0, -0.58, -0.04, lg); paw.scale.set(0.17, 0.1, 0.26);
-    legs.push(lg);
+  const legL = limb(-0.2, -0.06, trouser, trouser, M.black, 0.46, 0.44, 0.16, true);
+  const legR = limb(0.2, -0.06, trouser, trouser, M.black, 0.46, 0.44, 0.16, true);
+  const armL = limb(-0.46, 0.44, uniform, uniform, skin, 0.4, 0.38, 0.13, false);
+  const armR = limb(0.46, 0.44, uniform, uniform, skin, 0.4, 0.38, 0.13, false);
+  /* --- the dog --- */
+  const dog = new THREE.Group(); dog.position.set(1.05, 0, 0.45); g.add(dog);
+  const fur = new THREE.MeshStandardMaterial({ color: 0xc9a15e, roughness: 0.95 });
+  const furD = new THREE.MeshStandardMaterial({ color: 0x8a6a34, roughness: 0.95 });
+  const dBody = mesh(GEO.sphere, fur, 0, 0.44, 0, dog); dBody.scale.set(0.36, 0.32, 0.66);
+  const dHead = new THREE.Group(); dHead.position.set(0, 0.62, -0.38); dog.add(dHead);
+  const dSkull = mesh(GEO.sphere, fur, 0, 0, 0, dHead); dSkull.scale.set(0.26, 0.24, 0.26);
+  const dSnout = mesh(GEO.box, furD, 0, -0.06, -0.18, dHead); dSnout.scale.set(0.16, 0.12, 0.2);
+  const dNose = mesh(GEO.sphere, M.black, 0, -0.03, -0.29, dHead); dNose.scale.setScalar(0.06);
+  for (const sx of [-1, 1]) { const ear = mesh(GEO.box, furD, sx * 0.15, 0.08, 0.02, dHead); ear.scale.set(0.09, 0.2, 0.05); ear.rotation.z = sx * 0.35; }
+  const collar = mesh(GEO.torus, new THREE.MeshStandardMaterial({ color: 0xd23b2e, roughness: 0.7 }), 0, 0.52, -0.26, dog); collar.scale.set(0.17, 0.17, 0.17); collar.rotation.x = Math.PI / 2 - 0.3;
+  const dogLegs = [];
+  for (const [lx, lz] of [[-0.13, -0.24], [0.13, -0.24], [-0.13, 0.26], [0.13, 0.26]]) {
+    const lg = new THREE.Group(); lg.position.set(lx, 0.36, lz); dog.add(lg);
+    const seg = mesh(GEO.cyl, fur, 0, -0.17, 0, lg); seg.scale.set(0.07, 0.34, 0.07);
+    dogLegs.push(lg);
   }
-  const tailG = new THREE.Group(); tailG.position.set(0, 0.95, 0.85); g.add(tailG);
-  const tail = mesh(GEO.sphere, M.tiger, 0, 0.25, 0.3, tailG); tail.scale.set(0.1, 0.1, 0.75); tail.rotation.x = 0.7;
+  const dogTail = new THREE.Group(); dogTail.position.set(0, 0.56, 0.34); dog.add(dogTail);
+  const dt2 = mesh(GEO.cyl, fur, 0, 0.16, 0.08, dogTail); dt2.scale.set(0.06, 0.36, 0.06); dt2.rotation.x = -0.5;
   shadowed(g, true, false);
   g.visible = false;
   scene.add(g);
-  return { g, legs, headG, phase: 0 };
+  return { g, hips, headG, legL, legR, armL, armR, dogLegs, dogTail, dHead, phase: 0 };
 }
-const tiger = buildTiger();
-function animateTiger(dt, speed) {
-  tiger.phase += dt * (6 + speed * 0.55);
-  const p = tiger.phase;
-  tiger.legs[0].rotation.x = Math.sin(p) * 0.75;
-  tiger.legs[3].rotation.x = Math.sin(p) * 0.75;
-  tiger.legs[1].rotation.x = Math.sin(p + Math.PI) * 0.75;
-  tiger.legs[2].rotation.x = Math.sin(p + Math.PI) * 0.75;
-  tiger.g.children[0].position.y = 0.78 + Math.abs(Math.sin(p)) * 0.07;
-  tiger.headG.rotation.x = 0.15 + Math.sin(p * 2) * 0.04;
+const guard = buildGuard();
+function animateGuard(dt, speed) {
+  guard.phase += dt * (6 + speed * 0.55);
+  const p = guard.phase;
+  guard.legL.g.rotation.x = Math.sin(p) * 0.85;
+  guard.legR.g.rotation.x = Math.sin(p + Math.PI) * 0.85;
+  guard.legL.low.rotation.x = Math.max(0, -Math.sin(p)) * 0.6;
+  guard.legR.low.rotation.x = Math.max(0, Math.sin(p)) * 0.6;
+  guard.armL.g.rotation.x = Math.sin(p + Math.PI) * 0.7;
+  guard.armR.g.rotation.x = Math.sin(p) * 0.7;
+  guard.hips.position.y = 0.98 + Math.abs(Math.sin(p)) * 0.06;
+  guard.headG.rotation.x = 0.12 + Math.sin(p * 2) * 0.03;
+  const dp = p * 1.5;
+  guard.dogLegs[0].rotation.x = Math.sin(dp) * 0.7;
+  guard.dogLegs[3].rotation.x = Math.sin(dp) * 0.7;
+  guard.dogLegs[1].rotation.x = Math.sin(dp + Math.PI) * 0.7;
+  guard.dogLegs[2].rotation.x = Math.sin(dp + Math.PI) * 0.7;
+  guard.dogTail.rotation.y = Math.sin(dp * 1.4) * 0.45;
+  guard.dHead.rotation.x = Math.sin(dp * 2) * 0.06;
 }
+
 
 /* ---------------- PARTICLES ---------------- */
 const P_MAX = 700;
@@ -1099,33 +1465,62 @@ function place(e, lane, zDist, y) {
   return e;
 }
 /* obstacle builders */
+let logVariant = 0;
 function makeLog() {
   const g = new THREE.Group();
-  const c = mesh(GEO.cyl, M.log, 0, 0.42, 0, g); c.rotation.z = Math.PI / 2; c.scale.set(0.84, 2.1, 0.84);
-  const e1 = mesh(GEO.cyl, M.logEnd, -1.06, 0.42, 0, g); e1.rotation.z = Math.PI / 2; e1.scale.set(0.7, 0.06, 0.7);
-  const e2 = mesh(GEO.cyl, M.logEnd, 1.06, 0.42, 0, g); e2.rotation.z = Math.PI / 2; e2.scale.set(0.7, 0.06, 0.7);
-  const lf = mesh(GEO.ico, M.leafB, 0.5, 0.85, 0.2, g); lf.scale.set(0.5, 0.3, 0.5);
-  shadowed(g, true, false); return g;
-}
-function makeBlock() {
-  const g = new THREE.Group();
-  const b = mesh(GEO.box, M.stone, 0, 0.9, 0, g); b.scale.set(2.0, 1.8, 1.1);
-  const top = mesh(GEO.box, M.stone, 0, 1.95, 0, g); top.scale.set(2.2, 0.3, 1.3);
-  const moss = mesh(GEO.ico, M.leafC, -0.7, 2.05, 0.2, g); moss.scale.set(0.7, 0.3, 0.7);
-  shadowed(g, true, false); return g;
-}
-function makeVineBar() {
-  const g = new THREE.Group();
-  const bar = mesh(GEO.cyl, M.log, 0, 1.62, 0, g); bar.rotation.z = Math.PI / 2; bar.scale.set(0.34, 2.2, 0.34);
-  for (let i = -2; i <= 2; i++) {
-    const v = mesh(GEO.cyl, M.vine, i * 0.42, 1.2, 0, g); v.scale.set(0.06, rand(0.6, 1.0), 0.06);
-    const lf = mesh(GEO.ico, M.leafA, i * 0.42, 0.82, 0, g); lf.scale.set(0.28, 0.18, 0.28);
+  if (logVariant++ % 3 === 2) {   /* launch ramp — jump it like a barrier */
+    const wedge = mesh(GEO.box, M.hazard, 0, 0.34, 0.1, g); wedge.scale.set(2.1, 0.16, 1.7); wedge.rotation.x = -0.42;
+    for (const sx of [-0.95, 0.95]) { const sup = mesh(GEO.box, M.vine, sx, 0.22, 0.35, g); sup.scale.set(0.12, 0.44, 0.9); }
+    const lip = mesh(GEO.box, M.gold, 0, 0.62, -0.68, g); lip.scale.set(2.1, 0.1, 0.14);
+  } else {                        /* striped track barrier */
+    const board = mesh(GEO.box, M.hazard, 0, 0.58, 0, g); board.scale.set(2.15, 0.62, 0.18);
+    for (const sx of [-0.9, 0.9]) { const leg = mesh(GEO.box, M.vine, sx, 0.22, 0, g); leg.scale.set(0.14, 0.44, 0.3); }
+    const lampM = mesh(GEO.sphere, M.signalRed, 0, 1.02, 0, g); lampM.scale.setScalar(0.11);
   }
   shadowed(g, true, false); return g;
 }
-function makeBoulder() {
+const TRAIN_LIVERIES = [0x2e8fa3, 0xd94f2e, 0x3a6ea5, 0xe0a21e, 0x7a4fa0];
+let trainVariant = 0;
+function trainBody(len, h, front) {
   const g = new THREE.Group();
-  const b = mesh(GEO.ico, M.rock, 0, 0.78, 0, g); b.scale.set(1.6, 1.55, 1.6);
+  const livery = TRAIN_LIVERIES[trainVariant++ % TRAIN_LIVERIES.length];
+  const bodyMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: livery, roughness: 0.55, metalness: 0.25 });
+  const body = mesh(GEO.box, bodyMat, 0, h / 2 + 0.32, 0, g); body.scale.set(2.0, h, len);
+  const roof = mesh(GEO.box, M.concrete, 0, h + 0.42, 0, g); roof.scale.set(1.8, 0.22, len * 0.92);
+  const skirt = mesh(GEO.box, M.black, 0, 0.28, 0, g); skirt.scale.set(1.85, 0.4, len * 0.96);
+  for (const sx of [-0.82, 0.82]) for (const zz of [-len * 0.32, len * 0.32]) {
+    const wh = mesh(GEO.cyl, M.black, sx, 0.3, zz, g); wh.rotation.z = Math.PI / 2; wh.scale.set(0.34, 0.12, 0.34);
+  }
+  /* cab face toward the player (+z) */
+  const shield = mesh(GEO.box, M.glass, 0, h * 0.68 + 0.32, len / 2 + 0.03, g); shield.scale.set(1.5, 0.62, 0.08);
+  const nose = mesh(GEO.box, bodyMat, 0, h * 0.28 + 0.3, len / 2 + 0.02, g); nose.scale.set(1.7, 0.5, 0.08);
+  return { g, bodyMat };
+}
+function makeBlock() {   /* parked train — change lanes! */
+  const { g } = trainBody(4.6, 1.95, true);
+  for (const sx of [-0.55, 0.55]) { const hl = mesh(GEO.sphere, M.concrete, sx, 0.78, 2.33, g); hl.scale.setScalar(0.13); }
+  shadowed(g, true, false); return g;
+}
+function makeBoulder() {   /* ONCOMING train — it moves at you */
+  const { g } = trainBody(3.4, 2.05, true);
+  const lightMat = new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xffeeb0, emissiveIntensity: 2.6, roughness: 0.3 });
+  for (const sx of [-0.55, 0.55]) {
+    const hl = mesh(GEO.sphere, lightMat, sx, 0.82, 1.73, g); hl.scale.setScalar(0.16);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: mistTex, color: 0xffeeb0, transparent: true, opacity: 0.5, depthWrite: false }));
+    glow.scale.set(1.1, 1.1, 1); glow.position.set(sx, 0.82, 1.85); g.add(glow);
+  }
+  const warn = mesh(GEO.sphere, M.signalRed, 0, 2.2, 1.72, g); warn.scale.setScalar(0.11);
+  g.userData.lightMat = lightMat; g.userData.warnMat = warn.material;
+  shadowed(g, true, false); return g;
+}
+function makeVineBar() {   /* overhead signal gantry — slide under */
+  const g = new THREE.Group();
+  for (const sx of [-1.08, 1.08]) { const post = mesh(GEO.cyl, M.vine, sx, 0.95, 0, g); post.scale.set(0.09, 1.9, 0.09); }
+  const bar = mesh(GEO.box, M.vine, 0, 1.78, 0, g); bar.scale.set(2.3, 0.3, 0.2);
+  const head = mesh(GEO.box, M.black, 0, 1.78, -0.14, g); head.scale.set(0.44, 0.5, 0.1);
+  const red = mesh(GEO.sphere, M.signalRed, -0.11, 1.86, -0.2, g); red.scale.setScalar(0.07);
+  const grn = mesh(GEO.sphere, M.signalGreen, 0.11, 1.7, -0.2, g); grn.scale.setScalar(0.07);
+  const sign = mesh(GEO.box, M.hazard, 0, 1.42, 0, g); sign.scale.set(0.8, 0.2, 0.06);
   shadowed(g, true, false); return g;
 }
 function makeCoin() {
@@ -1134,10 +1529,20 @@ function makeCoin() {
   const star = new THREE.Mesh(GEO.ico, M.gold); star.scale.set(0.3, 0.3, 0.06); g.add(star);
   return g;
 }
-function makeBanana() {
+function makeDrink() {   /* energy drink — the old banana slot, city style */
   const g = new THREE.Group();
-  for (let i = 0; i < 3; i++) { const b = mesh(GEO.torus, M.banana, (i - 1) * 0.22, 0.1, 0, g); b.scale.setScalar(0.55); b.rotation.set(0.4, i * 0.5, 2.4 + i * 0.35); }
-  const stem = mesh(GEO.cyl, M.trunk, 0, 0.42, 0, g); stem.scale.set(0.08, 0.25, 0.08);
+  const can = mesh(GEO.cyl, M.drink, 0, 0.26, 0, g); can.scale.set(0.34, 0.52, 0.34);
+  const top = mesh(GEO.cyl, M.concrete, 0, 0.53, 0, g); top.scale.set(0.3, 0.05, 0.3);
+  const band = mesh(GEO.cyl, M.white, 0, 0.3, 0, g); band.scale.set(0.35, 0.14, 0.35);
+  g.rotation.z = 0.12;
+  return g;
+}
+function makeSpray() {   /* spray can collectible — spend on outfits */
+  const g = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xd94fd8, roughness: 0.4, emissive: 0x4d0f4d, emissiveIntensity: 0.7 });
+  const can = mesh(GEO.cyl, bodyMat, 0, 0.24, 0, g); can.scale.set(0.32, 0.48, 0.32);
+  const cap = mesh(GEO.cyl, M.keyMat, 0, 0.55, 0, g); cap.scale.set(0.26, 0.14, 0.26);
+  const band = mesh(GEO.cyl, M.white, 0, 0.3, 0, g); band.scale.set(0.33, 0.16, 0.33);
   return g;
 }
 function makeKey() {
@@ -1156,13 +1561,15 @@ function makeOrb(kind) {
   const spr = new THREE.Sprite(sm); spr.scale.set(1.15, 1.15, 1); g.add(spr);
   return g;
 }
+
 const pools = {
   log: pool(makeLog, 10, 'log'),
   block: pool(makeBlock, 10, 'block'),
   vine: pool(makeVineBar, 8, 'vine'),
   boulder: pool(makeBoulder, 4, 'boulder'),
   coin: pool(makeCoin, 90, 'coin'),
-  banana: pool(makeBanana, 8, 'banana'),
+  banana: pool(makeDrink, 8, 'banana'),
+  spray: pool(makeSpray, 6, 'spray'),
   key: pool(makeKey, 3, 'key'),
   box: pool(makeBox, 4, 'box'),
   orb: []
@@ -1177,7 +1584,7 @@ for (const kind of ['glider', 'magnet', 'multi', 'sneakers']) {
 function deactivate(e) { e.active = false; e.obj.visible = false; }
 
 /* ---------------- SPAWN DIRECTOR ---------------- */
-const director = { nextRow: 60, nextCoin: 24, nextPickup: 150, nextBox: 320, nextBanana: 90, nextKey: 500 };
+const director = { nextRow: 60, nextCoin: 24, nextPickup: 150, nextBox: 320, nextBanana: 90, nextKey: 500, nextSpray: 240 };
 function difficulty() { return clamp(0.22 + G.distance / 2600 + (G.speed - 13) / 40, 0, 1); }
 function spawnRow(zDist) {
   const d = difficulty(), roll = Math.random();
@@ -1247,6 +1654,7 @@ function directorUpdate() {
   }
   while (director.nextBox < ahead) { const e = freeOf(pools.box); if (e) place(e, randi(0, 2), director.nextBox, 0); director.nextBox += rand(380, 620); }
   while (director.nextBanana < ahead) { const e = freeOf(pools.banana); if (e) place(e, randi(0, 2), director.nextBanana, 0.75); director.nextBanana += rand(130, 230); }
+  while (director.nextSpray < ahead) { const e = freeOf(pools.spray); if (e) place(e, randi(0, 2), director.nextSpray, 0.8); director.nextSpray += rand(260, 460); }
   while (director.nextKey < ahead) { const e = freeOf(pools.key); if (e) place(e, randi(0, 2), director.nextKey, 0.8); director.nextKey += rand(650, 1000); }
 }
 
@@ -1256,18 +1664,20 @@ const G = {
   coinsRun: 0, keysRun: 0, lane: 1, x: 0, y: 0, vy: 0, grounded: true,
   sliding: false, slideT: 0, switching: false,
   flyT: 0, magnetT: 0, multiT: 0, sneakT: 0, boardT: 0, boardCD: 0,
-  invincibleT: 0, safeUntil: 0, tigerT: 0, tigerZ: 14, stumbled: false,
-  revives: 0, boosts: { head: false, score: false }, zone: 0, shake: 0,
+  invincibleT: 0, safeUntil: 0, guardT: 0, guardZ: 14, stumbled: false,
+  revives: 0, boosts: { head: false, score: false, coin: false }, zone: 0, shake: 0, huntRun: 0, shieldUsed: false, coinFrac: 0,
   dustT: 0, overAt: 0, cause: '', runTime: 0, nearMissRun: 0
 };
 const multTotal = () => (SAVE.mult + (G.boosts.score ? 5 : 0)) * (G.multiT > 0 ? 2 : 1);
+function magnetOn() { return G.magnetT > 0 || (G.boardT > 0 && currentBoard().power === 'magnet'); }
+function coinBoostAmt(n) { if (!G.boosts.coin) return n; const f = (G.coinFrac || 0) + n * 0.5; const extra = Math.floor(f); G.coinFrac = f - extra; return n + extra; }
 const flying = () => G.flyT > 0;
 
 function resetWorld() {
   for (const e of entities) deactivate(e);
   for (let i = 0; i < segments.length; i++) { segments[i].start = i * SEG_LEN; decorateSegment(segments[i]); }
   director.nextRow = 60; director.nextCoin = 24; director.nextPickup = 150;
-  director.nextBox = 320; director.nextBanana = 90; director.nextKey = 500;
+  director.nextBox = 320; director.nextBanana = 90; director.nextKey = 500; director.nextSpray = 240;
 }
 function startRun() {
   resetWorld();
@@ -1275,23 +1685,25 @@ function startRun() {
     distance: 0, speed: 13, scoreF: 0, score: 0, coinsRun: 0, keysRun: 0,
     lane: 1, x: 0, y: 0, vy: 0, grounded: true, sliding: false, slideT: 0,
     flyT: 0, magnetT: 0, multiT: 0, sneakT: 0, boardT: 0, boardCD: 0,
-    invincibleT: 0, safeUntil: 0, tigerT: 3.2, tigerZ: 3.4, stumbled: false,
-    revives: 0, zone: zoneAt(0), runTime: 0, nearMissRun: 0, cause: ''
+    invincibleT: 0, safeUntil: 0, guardT: 3.2, guardZ: 3.4, stumbled: false,
+    revives: 0, zone: zoneAt(0), runTime: 0, nearMissRun: 0, cause: '', huntRun: 0, shieldUsed: false, coinFrac: 0
   });
+  if (trialCharId) setRunner(trialCharId);
+  if (trialBoardId) applyBoardSkin();
   pose.crashT = 0; pose.dead = false; pose.stumbleT = 0;
-  monkey.root.rotation.set(0, 0, 0); monkey.root.position.set(0, 0, 0);
-  monkey.boardG.visible = false;
+  runner.root.rotation.set(0, 0, 0); runner.root.position.set(0, 0, 0);
+  runner.boardG.visible = false;
   if (G.boosts.head) { G.distance = 500; G.scoreF = 500 * multTotal(); G.invincibleT = 4; G.safeUntil = 545; director.nextRow = 560; }
   SAVE.totalRuns++; persist();
-  tiger.g.visible = true;
+  guard.g.visible = true;
   AUDIO.init(); AUDIO.sfx('roar');
   setState('run');
-  banner('RUN!', 'OUTRUN THE TIGER');
+  banner('RUN!', 'OUTRUN THE GUARD');
 }
 function endRun(cause) {
   G.state = 'over'; G.cause = cause; G.overAt = performance.now();
   pose.dead = true;
-  if (cause === 'tiger') { AUDIO.sfx('roar'); } else AUDIO.sfx('crash');
+  if (cause === 'guard') { AUDIO.sfx('roar'); } else AUDIO.sfx('crash');
   G.shake = 1;
   const finalScore = Math.floor(G.scoreF);
   G.score = finalScore;
@@ -1299,6 +1711,7 @@ function endRun(cause) {
   const isBest = finalScore > SAVE.best;
   if (isBest) { SAVE.best = finalScore; }
   if (G.distance > SAVE.bestDist) SAVE.bestDist = Math.floor(G.distance);
+  SAVE.huntXp = (SAVE.huntXp || 0) + Math.floor(G.distance);
   persist();
   setTimeout(() => showGameOver(isBest), 750);
 }
@@ -1306,11 +1719,11 @@ function revive() {
   const cost = G.revives + 1;
   if (SAVE.keys < cost) return;
   SAVE.keys -= cost; G.revives++; persist();
-  /* clear the road ahead, brief invincibility, tiger gone */
+  /* clear the road ahead, brief invincibility, guard gone */
   for (const e of entities) if (e.active && (e.kind === 'log' || e.kind === 'block' || e.kind === 'vine' || e.kind === 'boulder') && e.z - G.distance < 55 && e.z - G.distance > -5) deactivate(e);
-  G.invincibleT = 3; G.tigerT = 0; G.stumbled = false; tiger.g.visible = false;
+  G.invincibleT = 3; G.guardT = 0; G.stumbled = false; guard.g.visible = false;
   pose.dead = false; pose.crashT = 0;
-  monkey.root.rotation.set(0, 0, 0);
+  runner.root.rotation.set(0, 0, 0);
   G.speed = Math.max(12, G.speed * 0.65);
   hideScreens(); $('hud').classList.add('on');
   G.state = 'run';
@@ -1319,33 +1732,39 @@ function revive() {
 }
 function doStumble(e) {
   if (e) deactivate(e);
-  pose.stumbleT = 0.7; G.stumbled = true; G.tigerT = 5; G.tigerZ = 3.2;
-  tiger.g.visible = true;
+  pose.stumbleT = 0.7; G.stumbled = true; G.guardT = 5; G.guardZ = 3.2;
+  guard.g.visible = true;
   G.invincibleT = 1.1; G.speed *= 0.6; G.shake = Math.max(G.shake, 0.45);
   AUDIO.sfx('stumble'); AUDIO.sfx('roar');
-  banner('STUMBLE!', 'THE TIGER IS BACK');
+  banner('STUMBLE!', 'THE GUARD IS BACK');
   burst(G.x, 1, 0.5, 0x69b84a, 14, 2.4, 3.4, 7, 0.7);
 }
 function hitObstacle(e, softHit) {
   if (G.invincibleT > 0) { burst(e.obj.position.x, 1, 0, 0xffc93c, 16, 3, 4, 8, 0.6); deactivate(e); AUDIO.sfx('whoosh'); return; }
+  if (G.boardT > 0 && currentBoard().power === 'shield' && !G.shieldUsed) {
+    G.shieldUsed = true; G.invincibleT = Math.max(G.invincibleT, 2);
+    burst(G.x, 1, 0, 0x7fd4ff, 20, 3.2, 4.2, 7, 0.7);
+    deactivate(e); AUDIO.sfx('power'); toast('🛡️ Guardian Shield absorbed it!');
+    return;
+  }
   if (G.boardT > 0) {
-    G.boardT = 0; G.boardCD = 2.5; monkey.boardG.visible = false;
+    G.boardT = 0; G.boardCD = 2.5; runner.boardG.visible = false;
     G.invincibleT = 1.6; G.shake = 0.7;
     burst(G.x, 0.5, 0, 0x9a6a3a, 22, 3.4, 4.5, 8, 0.8);
     deactivate(e); AUDIO.sfx('board'); toast('🛹 Board saved you!');
     return;
   }
-  if (G.tigerT > 0 && G.stumbled) { deactivate(e); tigerPounce(); return; }
+  if (G.guardT > 0 && G.stumbled) { deactivate(e); guardPounce(); return; }
   if (softHit && !G.stumbled) { doStumble(e); return; }
   deactivate(e);
   endRun('crash');
 }
-function tigerPounce() {
-  G.tigerZ = 0.9; endRun('tiger');
+function guardPounce() {
+  G.guardZ = 0.9; endRun('guard');
 }
 function collectCoin(e) {
   deactivate(e);
-  G.coinsRun++; SAVE.coins++; SAVE.stats.coins++;
+  const cg = coinBoostAmt(1); G.coinsRun += cg; SAVE.coins += cg; SAVE.stats.coins += cg;
   G.scoreF += 5 * multTotal();
   burst(e.obj.position.x, e.obj.position.y, e.obj.position.z, 0xffc93c, 5, 1.1, 2.2, 5, 0.45);
   AUDIO.sfx('coin'); missionAdd('coins', 1); dailyAdd('coins', 1);
@@ -1353,11 +1772,11 @@ function collectCoin(e) {
 }
 function collectBanana(e) {
   deactivate(e);
-  G.coinsRun += 5; SAVE.coins += 5; SAVE.stats.coins += 5; SAVE.stats.bananas++;
+  const bg = coinBoostAmt(5); G.coinsRun += bg; SAVE.coins += bg; SAVE.stats.coins += bg; SAVE.stats.bananas++;
   G.scoreF += 25 * multTotal();
   burst(e.obj.position.x, 1, e.obj.position.z, 0xffd83d, 10, 1.8, 3, 6, 0.6);
   AUDIO.sfx('coin'); missionAdd('bananas', 1); dailyAdd('bananas', 1);
-  toast('🍌 +5 coins'); updateHUD();
+  toast('🥤 Energy drink: +5 coins'); updateHUD();
 }
 function collectKey(e) {
   deactivate(e);
@@ -1365,20 +1784,26 @@ function collectKey(e) {
   burst(e.obj.position.x, 1.1, e.obj.position.z, 0x7fd4ff, 12, 2, 3.4, 6, 0.6);
   AUDIO.sfx('key'); toast('🔑 Key found!'); updateHUD();
 }
+function collectSpray(e) {
+  deactivate(e);
+  SAVE.spray++; SAVE.stats.sprayGot = (SAVE.stats.sprayGot || 0) + 1; persist();
+  burst(e.obj.position.x, 1.1, e.obj.position.z, 0x3fd4c8, 12, 2, 3.4, 6, 0.6);
+  AUDIO.sfx('spray'); toast('🎨 Spray can! (' + SAVE.spray + ')'); updateHUD();
+}
 function collectBox(e) {
   deactivate(e);
   SAVE.stats.boxes++; missionAdd('boxes', 1);
   burst(e.obj.position.x, 0.9, e.obj.position.z, 0xb07fd4, 16, 2.6, 4, 7, 0.7);
   AUDIO.sfx('box');
   const r = Math.random();
-  if (r < 0.5) { const n = randi(25, 60); SAVE.coins += n; G.coinsRun += n; toast('🎁 Mystery box: +' + n + ' coins!'); }
+  if (r < 0.5) { const n = coinBoostAmt(randi(25, 60)); SAVE.coins += n; G.coinsRun += n; toast('🎁 Mystery box: +' + n + ' coins!'); }
   else if (r < 0.68) { SAVE.keys++; G.keysRun++; toast('🎁 Mystery box: +1 key!'); AUDIO.sfx('key'); }
   else { activatePower(pick(['magnet', 'multi', 'sneakers']), true); toast('🎁 Mystery box: power-up!'); }
   persist(); updateHUD();
 }
 function activatePower(kind, fromBox) {
   const dur = upgDuration(kind);
-  if (kind === 'glider') { G.flyT = dur; burst(G.x, 2.4, 0, 0x8fd95f, 18, 2.4, 2, 3, 0.8); }
+  if (kind === 'glider') { G.flyT = dur; burst(G.x, 2.4, 0, 0xffa726, 18, 2.4, 2, 3, 0.8); }
   if (kind === 'magnet') G.magnetT = dur;
   if (kind === 'multi') G.multiT = dur;
   if (kind === 'sneakers') G.sneakT = dur;
@@ -1389,9 +1814,9 @@ function activatePower(kind, fromBox) {
 function collectOrb(e) { deactivate(e); activatePower(e.orbKind, false); }
 function tryBoard() {
   if (G.state !== 'run' || G.boardT > 0 || G.boardCD > 0 || flying()) return;
-  const b = BOARDS.find(x => x.id === SAVE.boardSel) || BOARDS[0];
+  const b = currentBoard();
   G.boardT = upgDuration('board') * (b.premium ? 1.5 : 1);
-  monkey.boardG.visible = true;
+  runner.boardG.visible = true;
   AUDIO.sfx('board');
   burst(G.x, 0.3, 0.4, b.premium ? 0xffc93c : 0x9a6a3a, 10, 1.6, 2, 5, 0.5);
 }
@@ -1405,11 +1830,11 @@ function animate() {
   const t = clock.elapsedTime;
   fallsTex.offset.y -= dt * 0.65;
   if (G.state === 'run') updateRun(dt, t);
-  else if (G.state === 'home') { G.distance += 5 * dt; updateWorld(dt, t, true); animateMonkey(dt, 5, true, false, false, 0); monkey.root.position.set(0, 0, 0); updateCamera(dt, true); }
+  else if (G.state === 'home') { G.distance += 5 * dt; updateWorld(dt, t, true); animateRunner(dt, 5, true, false, false, 0); runner.root.position.set(0, 0, 0); updateCamera(dt, true); }
   else if (G.state === 'over') {
-    if (pose.crashT < 1) { pose.crashT = Math.min(1, pose.crashT + dt * 1.6); animateMonkey(dt, 0, true, false, false, 0); }
+    if (pose.crashT < 1) { pose.crashT = Math.min(1, pose.crashT + dt * 1.6); animateRunner(dt, 0, true, false, false, 0); }
     updateWorld(dt, t, true); updateCamera(dt, false);
-    if (G.cause === 'tiger') { tiger.g.visible = true; tiger.g.position.z = lerp(tiger.g.position.z, 1.1, 0.2); tiger.g.position.x = lerp(tiger.g.position.x, G.x, 0.2); }
+    if (G.cause === 'guard') { guard.g.visible = true; guard.g.position.z = lerp(guard.g.position.z, 1.1, 0.2); guard.g.position.x = lerp(guard.g.position.x, G.x, 0.2); }
   }
   updateParticles(dt);
   renderer.render(scene, camera);
@@ -1440,6 +1865,7 @@ function updateWorld(dt, t, idle) {
   hemi.color.lerp(_c.setHex(z.hemiSky), k); hemi.groundColor.lerp(_c.setHex(z.hemiGnd), k);
   sun.color.lerp(_c.setHex(z.sun), k); sun.intensity = lerp(sun.intensity, z.sunI, k);
   M.groundSide.color.lerp(_c.setHex(z.ground), k);
+  M.lamp.emissiveIntensity = zoneAt(G.distance) === 2 ? 2.6 : 0.55;
   const zi = zoneAt(G.distance);
   if (zi !== G.zone) { G.zone = zi; if (G.state === 'run' && G.distance > 40) { banner(ZONES[zi].name, 'NEW ZONE'); AUDIO.sfx('whoosh'); } }
 }
@@ -1461,6 +1887,7 @@ function updateRun(dt, t) {
   const dz = G.speed * dt;
   G.distance += dz;
   G.scoreF += dz * multTotal();
+  G.huntRun += dz;
   G.score = Math.floor(G.scoreF);
   missionAdd('distance', dz); dailyAdd('distance', dz);
   AUDIO.intensity = lerp(AUDIO.intensity, clamp((G.speed - 13) / 14, 0.15, 1), 0.02);
@@ -1475,7 +1902,7 @@ function updateRun(dt, t) {
   /* vertical */
   if (flying()) {
     G.y = lerp(G.y, 4.3, 1 - Math.pow(0.002, dt)); G.vy = 0; G.grounded = false;
-    if (Math.random() < 0.5) burst(G.x + rand(-0.4, 0.4), G.y + 2.2, 0.6, 0x8fd95f, 1, 0.3, 0.4, 1, 0.5);
+    if (Math.random() < 0.5) burst(G.x + rand(-0.4, 0.4), G.y + 0.4, 0.6, 0xffa726, 1, 0.3, 0.4, 1, 0.5);
   } else if (!G.grounded) {
     G.vy -= 26 * dt; G.y += G.vy * dt;
     if (G.y <= 0) { G.y = 0; G.grounded = true; burst(G.x, 0.1, 0, 0xa8895a, 6, 1.2, 1.2, 4, 0.4); }
@@ -1485,27 +1912,27 @@ function updateRun(dt, t) {
   for (const key of ['flyT', 'magnetT', 'multiT', 'sneakT', 'invincibleT']) if (G[key] > 0) G[key] -= dt;
   if (G.boardT > 0) {
     G.boardT -= dt; missionAdd('boardSec', dt);
-    const b = BOARDS.find(x => x.id === SAVE.boardSel);
+    const b = currentBoard();
     if (b && b.premium && Math.random() < 0.6) burst(G.x + rand(-0.3, 0.3), 0.15, 0.7, 0xffc93c, 1, 0.2, 0.6, 1, 0.5);
-    if (G.boardT <= 0) { monkey.boardG.visible = false; G.boardCD = 1.2; }
+    if (G.boardT <= 0) { runner.boardG.visible = false; G.boardCD = 1.2; }
   }
   if (G.boardCD > 0) G.boardCD -= dt;
   if (pose.stumbleT > 0) pose.stumbleT -= dt;
-  /* tiger */
-  if (G.tigerT > 0) {
-    G.tigerT -= dt;
-    tiger.g.visible = true;
-    G.tigerZ = lerp(G.tigerZ, 2.7, 0.06);
-    if (G.tigerT <= 0) G.stumbled = false;
-  } else if (tiger.g.visible) {
-    G.tigerZ += dt * 9;
-    if (G.tigerZ > 13) tiger.g.visible = false;
+  /* guard */
+  if (G.guardT > 0) {
+    G.guardT -= dt;
+    guard.g.visible = true;
+    G.guardZ = lerp(G.guardZ, 2.7, 0.06);
+    if (G.guardT <= 0) G.stumbled = false;
+  } else if (guard.g.visible) {
+    G.guardZ += dt * 9;
+    if (G.guardZ > 13) guard.g.visible = false;
   }
-  tiger.g.position.set(G.x * 0.85, 0, G.tigerZ);
-  if (tiger.g.visible) animateTiger(dt, G.speed);
-  /* monkey transform + pose */
-  monkey.root.position.set(G.x, G.y, 0);
-  animateMonkey(dt, G.speed, G.grounded, G.sliding, flying(), -lean);
+  guard.g.position.set(G.x * 0.85, 0, G.guardZ);
+  if (guard.g.visible) animateGuard(dt, G.speed);
+  /* runner transform + pose */
+  runner.root.position.set(G.x, G.y, 0);
+  animateRunner(dt, G.speed, G.grounded, G.sliding, flying(), -lean);
   /* dust while running */
   G.dustT -= dt;
   if (G.grounded && !G.sliding && G.dustT <= 0) { G.dustT = 0.09; burst(G.x + rand(-0.2, 0.2), 0.08, 0.5, 0x9a855e, 1, 0.5, 0.7, 3, 0.4); }
@@ -1523,7 +1950,7 @@ function updateEntities(dt, t) {
     let wz = G.distance - e.z;
     if (wz > 14) { deactivate(e); continue; }
     /* magnet attraction */
-    if (e.kind === 'coin' && G.magnetT > 0 && wz > -7 && wz < 2) {
+    if (e.kind === 'coin' && magnetOn() && wz > -7 && wz < 2) {
       const dx = px - e.obj.position.x;
       if (Math.abs(dx) < 3.6) {
         e.obj.position.x += dx * dt * 7;
@@ -1532,27 +1959,28 @@ function updateEntities(dt, t) {
         wz = G.distance - e.z;
       }
     }
-    if (e.kind !== 'coin' || G.magnetT <= 0 || Math.abs(px - e.obj.position.x) > 3.6) {
+    if (e.kind !== 'coin' || !magnetOn() || Math.abs(px - e.obj.position.x) > 3.6) {
       e.obj.position.x = LANE_X[e.lane] + (e.ox || 0);
       if (e.kind === 'coin') e.obj.position.y = e.baseY !== undefined ? e.baseY : 0.55;
     }
     e.obj.position.z = wz;
     /* idle motion */
     if (e.kind === 'coin') { e.obj.rotation.y = t * 3.2 + e.spin; }
-    else if (e.kind === 'key' || e.kind === 'banana') { e.obj.rotation.y = t * 2 + e.spin; e.obj.position.y = (e.kind === 'key' ? 0.85 : 0.8) + Math.sin(t * 3 + e.spin) * 0.09; }
+    else if (e.kind === 'key' || e.kind === 'banana' || e.kind === 'spray') { e.obj.rotation.y = t * 2 + e.spin; e.obj.position.y = (e.kind === 'key' ? 0.85 : 0.8) + Math.sin(t * 3 + e.spin) * 0.09; }
     else if (e.kind === 'box') { e.obj.rotation.y = t * 1.4 + e.spin; }
     else if (e.kind === 'orb') { e.obj.position.y = 0.95 + Math.sin(t * 2.6 + e.spin) * 0.12; e.obj.rotation.y = t * 1.8; }
-    else if (e.kind === 'boulder') { e.obj.rotation.x -= dt * (G.speed + (e.ownSpeed || 5)) * 0.55; }
+    else if (e.kind === 'boulder') { if (e.obj.userData.lightMat) e.obj.userData.lightMat.emissiveIntensity = 2.2 + Math.sin(t * 18) * 0.9; }
     /* interactions near the player plane */
     if (!e.passed && wz > -1.0 && wz < 1.0) {
       const dx = Math.abs(px - e.obj.position.x);
-      if (e.kind === 'coin' || e.kind === 'banana' || e.kind === 'key' || e.kind === 'box' || e.kind === 'orb') {
+      if (e.kind === 'coin' || e.kind === 'banana' || e.kind === 'key' || e.kind === 'box' || e.kind === 'orb' || e.kind === 'spray') {
         const cy = e.kind === 'coin' ? e.obj.position.y : 0.95;
         if (dx < 1.15 && Math.abs(cy - (py + 0.95)) < 1.25) {
           if (e.kind === 'coin') collectCoin(e);
           else if (e.kind === 'banana') collectBanana(e);
           else if (e.kind === 'key') collectKey(e);
           else if (e.kind === 'box') collectBox(e);
+          else if (e.kind === 'spray') collectSpray(e);
           else collectOrb(e);
           continue;
         }
@@ -1569,6 +1997,7 @@ function updateEntities(dt, t) {
     }
     if (!e.passed && wz >= 1.0) {
       e.passed = true;
+      if (e.kind === 'boulder') burst(e.obj.position.x, 1.2, 0.8, 0xffca7a, 14, 3.2, 3.4, 7, 0.6);   /* oncoming train whooshes past */
       if ((e.kind === 'log' || e.kind === 'block' || e.kind === 'vine' || e.kind === 'boulder') && !flying()) {
         const dx = Math.abs(px - e.obj.position.x);
         if (dx >= 1.3 && dx < 3.1 && G.grounded) { G.nearMissRun++; SAVE.stats.nearMiss++; AUDIO.sfx('whoosh'); G.scoreF += 15 * multTotal(); }
@@ -1602,6 +2031,8 @@ function refreshWallets() {
   $('home-coins').textContent = fmt(SAVE.coins); $('home-keys').textContent = fmt(SAVE.keys);
   document.querySelectorAll('.w-coins').forEach(e => e.textContent = fmt(SAVE.coins));
   document.querySelectorAll('.w-keys').forEach(e => e.textContent = fmt(SAVE.keys));
+  document.querySelectorAll('.w-spray').forEach(e => e.textContent = fmt(SAVE.spray));
+  document.querySelectorAll('.w-trials').forEach(e => e.textContent = fmt(SAVE.trials));
 }
 function refreshHome() {
   refreshWallets();
@@ -1646,7 +2077,9 @@ let reviveTimer = null;
 function stopReviveTimer() { if (reviveTimer) { clearInterval(reviveTimer); reviveTimer = null; } }
 function showGameOver(isBest) {
   if (G.state !== 'over') return;
-  $('over-title').textContent = G.cause === 'tiger' ? '🐯 Caught by the Tiger!' : '💥 Wipeout!';
+  if (trialCharId) { trialCharId = null; setRunner(SAVE.charSel); }
+  if (trialBoardId) { trialBoardId = null; applyBoardSkin(); }
+  $('over-title').textContent = G.cause === 'guard' ? '🐯 Caught by the Guard!' : '💥 Wipeout!';
   $('over-score').textContent = fmt(G.score);
   $('over-dist').textContent = fmt(G.distance) + ' m';
   $('over-coins').textContent = fmt(G.coinsRun);
@@ -1678,27 +2111,144 @@ function maybeNameDialog() {
   }
 }
 /* ---------------- SHOP / CHARS / MISSIONS / RANKS ---------------- */
+/* ---------------- STORE LOGIC ---------------- */
+function buyCharById(id) {
+  const def = CHARACTERS.find(c => c.id === id); if (!def || SAVE.charsOwned.includes(id)) return false;
+  const bal = def.cur === 'keys' ? SAVE.keys : SAVE.coins;
+  if (bal < def.price) return false;
+  if (def.cur === 'keys') SAVE.keys -= def.price; else SAVE.coins -= def.price;
+  SAVE.charsOwned.push(id); SAVE.charSel = id; setRunner(id); persist();
+  AUDIO.sfx('buy'); return true;
+}
+function buyBoardById(id) {
+  const b = BOARDS.find(x => x.id === id); if (!b || SAVE.boardsOwned.includes(id)) return false;
+  const bal = b.cur === 'keys' ? SAVE.keys : SAVE.coins;
+  if (bal < b.price) return false;
+  if (b.cur === 'keys') SAVE.keys -= b.price; else SAVE.coins -= b.price;
+  SAVE.boardsOwned.push(id); SAVE.boardSel = id; applyBoardSkin(); persist();
+  AUDIO.sfx('buy'); return true;
+}
+function equipOutfitById(oid) {
+  const o = OUTFITS.find(x => x.id === oid); if (!o) return false;
+  if (!SAVE.charsOwned.includes(o.char)) { toast('Unlock that runner first!'); return false; }
+  if (!SAVE.outfitsOwned.includes(oid)) {
+    if (SAVE.spray < o.spray) { toast('Not enough spray cans — they drop in runs!'); return false; }
+    SAVE.spray -= o.spray; SAVE.outfitsOwned.push(oid); AUDIO.sfx('buy');
+  }
+  SAVE.outfitSel[o.char] = oid;
+  if (SAVE.charSel === o.char) setRunner(o.char);
+  persist(); return true;
+}
+function dealPack() { const now = new Date(); const seed = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate(); return PACKS[seed % PACKS.length]; }
+function dealCost(p) { return p.cost.keys ? { keys: Math.max(1, Math.ceil(p.cost.keys * 0.6)) } : { coins: Math.ceil(p.cost.coins * 0.6 / 10) * 10 }; }
+function buyPackById(id, deal) {
+  const p = PACKS.find(x => x.id === id); if (!p) return false;
+  let cost = p.cost;
+  if (deal) { if (SAVE.dealDate === todayStr()) return false; cost = dealCost(p); }
+  if (!canAfford(cost)) { toast('Not enough ' + (cost.keys ? 'keys' : 'coins') + ' yet!'); return false; }
+  payCost(cost);
+  if (deal) SAVE.dealDate = todayStr();
+  giveRewards(p.give); persist(); AUDIO.sfx('buy');
+  toast('🎁 ' + p.name + ': ' + rewardsText(p.give));
+  return true;
+}
+function buyBundleById(which) {
+  if (which === 'starter') {
+    if (SAVE.starterBought) return false;
+    const cost = { coins: 600 };
+    if (!canAfford(cost)) { toast('Not enough coins yet!'); return false; }
+    payCost(cost); SAVE.starterBought = true;
+    giveRewards({ keys: 2, trials: 1, spray: 3, board: 'bamboo' }); persist(); AUDIO.sfx('buy');
+    toast('🎁 Starter Pack claimed!'); return true;
+  }
+  if (which === 'event') {
+    if (SAVE.eventBought) return false;
+    const cost = { keys: 15 };
+    if (!canAfford(cost)) { toast('Not enough keys yet!'); return false; }
+    payCost(cost); SAVE.eventBought = true;
+    giveRewards({ char: 'phantom', board: 'neon', spray: 5 }); persist(); AUDIO.sfx('buy');
+    toast('🎁 Event Bundle claimed!'); return true;
+  }
+  return false;
+}
+function claimHuntTier(i) {
+  const t = HUNT_TIERS[i]; if (!t) return false;
+  if (SAVE.hunt.claimed.includes(i) || SAVE.huntXp < t.xp) return false;
+  SAVE.hunt.claimed.push(i); giveRewards(t.give); persist(); AUDIO.sfx('gift');
+  toast('🏆 Hunt reward: ' + t.label); return true;
+}
+function buyBoosterById(id) {
+  const b = BOOSTERS.find(x => x.id === id); if (!b) return false;
+  if (SAVE.coins < b.cost) { toast('Not enough coins yet!'); return false; }
+  SAVE.coins -= b.cost; SAVE.boostInv[id] = (SAVE.boostInv[id] || 0) + 1; persist();
+  AUDIO.sfx('buy'); toast(b.ico + ' ' + b.name + ' ×' + SAVE.boostInv[id] + ' in your bag'); return true;
+}
+function useTrialChar(id) {
+  if (SAVE.trials <= 0 || SAVE.charsOwned.includes(id)) return false;
+  SAVE.trials--; trialCharId = id; persist();
+  toast('🎟 Trial set — your next run uses that runner!'); AUDIO.sfx('power'); return true;
+}
+function useTrialBoard(id) {
+  if (SAVE.trials <= 0 || SAVE.boardsOwned.includes(id)) return false;
+  SAVE.trials--; trialBoardId = id; persist();
+  toast('🎟 Trial set — your next run rides that board!'); AUDIO.sfx('power'); return true;
+}
+
+/* ---------------- PORTRAITS / CARDS ---------------- */
 function drawPortrait(cv, def) {
-  const g = cv.getContext('2d'), w = cv.width, h = cv.height, cx = w / 2;
-  const fur = '#' + def.fur.toString(16).padStart(6, '0'), bel = '#' + def.belly.toString(16).padStart(6, '0');
-  g.clearRect(0, 0, w, h);
-  g.fillStyle = fur;
-  g.beginPath(); g.arc(cx - 34, 34, 13, 0, 7); g.fill();
-  g.beginPath(); g.arc(cx + 34, 34, 13, 0, 7); g.fill();
-  g.beginPath(); g.arc(cx, 56, 36, 0, 7); g.fill();
-  g.fillStyle = bel;
-  g.beginPath(); g.ellipse(cx, 64, 25, 21, 0, 0, 7); g.fill();
-  g.beginPath(); g.ellipse(cx, 74, 13, 8, 0, 0, 7); g.fill();
+  const g = cv.getContext('2d'), w = cv.width, cx = w / 2;
+  const hx = n => '#' + n.toString(16).padStart(6, '0');
+  const skin = hx(def.skin), hair = hx(def.hair), cap = hx(def.capColor), hood = hx(def.hoodie), pack = hx(def.pack);
+  g.clearRect(0, 0, w, w);
+  /* shoulders / hoodie */
+  g.fillStyle = hood; g.beginPath(); g.ellipse(cx, 118, 40, 26, 0, Math.PI, 0); g.fill();
+  g.fillStyle = pack; g.fillRect(cx - 34, 92, 9, 22); g.fillRect(cx + 25, 92, 9, 22);
+  /* head */
+  g.fillStyle = skin; g.beginPath(); g.arc(cx, 56, 33, 0, 7); g.fill();
+  g.beginPath(); g.arc(cx - 33, 58, 6, 0, 7); g.fill(); g.beginPath(); g.arc(cx + 33, 58, 6, 0, 7); g.fill();
+  /* scarf ring at the neck */
+  g.fillStyle = '#' + (def.scarf !== undefined ? def.scarf : 0xc96f3b).toString(16).padStart(6, '0');
+  g.beginPath(); g.ellipse(cx, 88, 26, 10, 0, 0, 7); g.fill();
+  g.beginPath(); g.ellipse(cx + 8, 96, 7, 12, 0.2, 0, 7); g.fill();
+  /* hair / headwear */
+  g.fillStyle = hair;
+  if (def.hairStyle === 'goggles') {
+    g.beginPath(); g.ellipse(cx, 40, 34, 16, 0, Math.PI, 0); g.fill(); g.fillRect(cx - 34, 38, 68, 9);
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(cx - 22 + i * 14, 32); g.lineTo(cx - 15 + i * 14, 12); g.lineTo(cx - 7 + i * 14, 32); g.fill(); }
+    g.fillStyle = '#33383f'; g.fillRect(cx - 36, 30, 72, 6);
+    for (const sx of [-13, 13]) {
+      g.fillStyle = '#a87b3f'; g.beginPath(); g.arc(cx + sx, 27, 10, 0, 7); g.fill();
+      g.fillStyle = '#bcd6e2'; g.beginPath(); g.arc(cx + sx, 27, 7, 0, 7); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.arc(cx + sx - 2, 24, 2.4, 0, 7); g.fill();
+    }
+  } else if (def.hairStyle === 'capBack' || def.hairStyle === 'capFwd') {
+    g.fillStyle = cap; g.beginPath(); g.ellipse(cx, 38, 34, 15, 0, Math.PI, 0); g.fill();
+    if (def.hairStyle === 'capBack') g.fillRect(cx - 6, 34, 30, 6); else g.fillRect(cx - 36, 34, 30, 6);
+    g.fillStyle = hair; g.fillRect(cx - 33, 40, 66, 7);
+  } else if (def.hairStyle === 'beanie') {
+    g.fillStyle = cap; g.beginPath(); g.ellipse(cx, 40, 34, 16, 0, Math.PI, 0); g.fill(); g.fillRect(cx - 34, 38, 68, 8);
+  } else if (def.hairStyle === 'pony' || def.hairStyle === 'long') {
+    g.beginPath(); g.ellipse(cx, 40, 34, 17, 0, Math.PI, 0); g.fill(); g.fillRect(cx - 34, 38, 68, 10);
+    g.beginPath(); g.ellipse(cx + 30, 66, 8, 22, 0.3, 0, 7); g.fill();
+  } else if (def.hairStyle === 'bun') {
+    g.beginPath(); g.ellipse(cx, 40, 34, 17, 0, Math.PI, 0); g.fill(); g.fillRect(cx - 34, 38, 68, 9);
+    g.beginPath(); g.arc(cx + 6, 20, 10, 0, 7); g.fill();
+  } else if (def.hairStyle === 'spiky') {
+    g.beginPath(); g.ellipse(cx, 42, 34, 15, 0, Math.PI, 0); g.fill();
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(cx - 24 + i * 15, 34); g.lineTo(cx - 16 + i * 15, 12); g.lineTo(cx - 8 + i * 15, 34); g.fill(); }
+  } else if (def.hairStyle === 'mohawk') {
+    g.beginPath(); g.ellipse(cx, 44, 34, 13, 0, Math.PI, 0); g.fill();
+    g.fillRect(cx - 4, 8, 9, 30);
+  } else { g.beginPath(); g.ellipse(cx, 40, 34, 16, 0, Math.PI, 0); g.fill(); g.fillRect(cx - 34, 38, 68, 9); }
+  /* face */
   g.fillStyle = '#241a12';
-  g.beginPath(); g.arc(cx - 11, 52, 3.6, 0, 7); g.fill();
-  g.beginPath(); g.arc(cx + 11, 52, 3.6, 0, 7); g.fill();
-  g.beginPath(); g.ellipse(cx, 68, 4.6, 3, 0, 0, 7); g.fill();
-  g.strokeStyle = '#241a12'; g.lineWidth = 2.4; g.beginPath(); g.arc(cx, 74, 8, 0.3, Math.PI - 0.3); g.stroke();
-  if (def.acc === 'leaf') { g.fillStyle = '#579c36'; g.beginPath(); g.ellipse(cx + 14, 18, 13, 6, -0.5, 0, 7); g.fill(); }
-  if (def.acc === 'flower') { g.fillStyle = '#ff7eb0'; for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(cx + 26 + Math.cos(i * 1.26) * 6, 30 + Math.sin(i * 1.26) * 6, 4.4, 0, 7); g.fill(); } g.fillStyle = '#ffd94d'; g.beginPath(); g.arc(cx + 26, 30, 3.6, 0, 7); g.fill(); }
-  if (def.acc === 'crown') { g.fillStyle = '#ffc93c'; g.beginPath(); g.moveTo(cx - 15, 26); g.lineTo(cx - 15, 12); g.lineTo(cx - 7, 20); g.lineTo(cx, 10); g.lineTo(cx + 7, 20); g.lineTo(cx + 15, 12); g.lineTo(cx + 15, 26); g.fill(); }
-  if (def.acc === 'bandana') { g.fillStyle = '#d23b2e'; g.beginPath(); g.ellipse(cx, 30, 35, 10, 0, Math.PI, 0); g.fill(); g.fillRect(cx - 35, 28, 70, 6); }
-  if (def.acc === 'cap') { g.fillStyle = '#e0aa2e'; g.beginPath(); g.ellipse(cx, 28, 36, 12, 0, Math.PI, 0); g.fill(); g.fillRect(cx - 14, 26, 44, 6); }
+  g.beginPath(); g.arc(cx - 11, 56, 3.4, 0, 7); g.fill();
+  g.beginPath(); g.arc(cx + 11, 56, 3.4, 0, 7); g.fill();
+  g.beginPath(); g.ellipse(cx, 66, 3.6, 2.6, 0, 0, 7); g.fill();
+  g.strokeStyle = '#241a12'; g.lineWidth = 2.4; g.beginPath(); g.arc(cx, 70, 8, 0.3, Math.PI - 0.3); g.stroke();
+  if (def.acc === 'shades') { g.fillStyle = '#14141f'; g.fillRect(cx - 22, 50, 44, 10); }
+  if (def.acc === 'phones') { g.fillStyle = '#14141f'; g.fillRect(cx - 40, 48, 9, 16); g.fillRect(cx + 31, 48, 9, 16); g.fillRect(cx - 40, 44, 80, 5); }
+  if (def.acc === 'scarf') { g.fillStyle = '#d94f2e'; g.fillRect(cx - 20, 84, 40, 9); }
 }
 function priceHTML(cur, n) { return (cur === 'keys' ? '🔑 ' : '🪙 ') + fmt(n); }
 function renderChars() {
@@ -1706,23 +2256,42 @@ function renderChars() {
   for (const def of CHARACTERS) {
     const owned = SAVE.charsOwned.includes(def.id), sel = SAVE.charSel === def.id;
     const card = document.createElement('div'); card.className = 'card char-card' + (sel ? ' sel' : '');
-    card.innerHTML = (sel ? '<span class="badge">IN USE</span>' : owned ? '' : '<span class="badge lock">LOCKED</span>') +
+    card.innerHTML = (def.limited ? '<span class="badge" style="background:var(--danger);color:#fff">LIMITED</span>' : sel ? '<span class="badge">IN USE</span>' : owned ? '' : '<span class="badge lock">LOCKED</span>') +
       '<canvas width="120" height="120"></canvas><div class="nm">' + def.name + '</div><div class="pr">' + def.desc + '</div>';
     drawPortrait(card.querySelector('canvas'), def);
     const btn = document.createElement('button');
-    if (sel) { btn.className = 'btn small'; btn.textContent = 'Selected ✓'; btn.disabled = true; }
-    else if (owned) { btn.className = 'btn primary small'; btn.textContent = 'Select'; btn.onclick = () => { SAVE.charSel = def.id; setMonkey(def.id); persist(); AUDIO.sfx('click'); renderChars(); }; }
+    if (sel) { btn.className = 'btn small'; btn.textContent = 'Selected ✓'; btn.disabled = true; card.appendChild(btn); }
+    else if (owned) { btn.className = 'btn primary small'; btn.textContent = 'Select'; btn.onclick = () => { SAVE.charSel = def.id; setRunner(def.id); persist(); AUDIO.sfx('click'); renderChars(); }; card.appendChild(btn); }
     else {
+      const row = document.createElement('div'); row.style.display = 'flex'; row.style.gap = '6px'; row.style.justifyContent = 'center';
       btn.className = 'btn gold small'; btn.textContent = 'Buy · ' + priceHTML(def.cur, def.price);
-      btn.onclick = () => {
-        const bal = def.cur === 'keys' ? SAVE.keys : SAVE.coins;
-        if (bal < def.price) { toast('Not enough ' + (def.cur === 'keys' ? 'keys' : 'coins') + ' yet — keep running!'); return; }
-        if (def.cur === 'keys') SAVE.keys -= def.price; else SAVE.coins -= def.price;
-        SAVE.charsOwned.push(def.id); SAVE.charSel = def.id; setMonkey(def.id); persist();
-        AUDIO.sfx('buy'); toast('🐵 ' + def.name + ' unlocked!'); renderChars(); refreshWallets();
-      };
+      btn.onclick = () => { if (buyCharById(def.id)) { toast('🧒 ' + def.name + ' unlocked!'); renderChars(); refreshWallets(); } else toast('Not enough ' + (def.cur === 'keys' ? 'keys' : 'coins') + ' yet — keep running!'); };
+      row.appendChild(btn);
+      if (SAVE.trials > 0) {
+        const tb = document.createElement('button'); tb.className = 'btn small'; tb.textContent = '🎟 Trial';
+        tb.onclick = () => { if (useTrialChar(def.id)) renderChars(); };
+        row.appendChild(tb);
+      }
+      card.appendChild(row);
     }
-    card.appendChild(btn); grid.appendChild(card);
+    /* outfits for this character */
+    const outs = OUTFITS.filter(o => o.char === def.id);
+    if (outs.length && owned) {
+      const orow = document.createElement('div'); orow.style.marginTop = '9px'; orow.style.display = 'flex'; orow.style.gap = '5px'; orow.style.flexWrap = 'wrap'; orow.style.justifyContent = 'center';
+      const base = document.createElement('button'); base.className = 'btn small';
+      base.textContent = SAVE.outfitSel[def.id] ? 'Base look' : 'Base ✓';
+      base.onclick = () => { delete SAVE.outfitSel[def.id]; if (SAVE.charSel === def.id) setRunner(def.id); persist(); AUDIO.sfx('click'); renderChars(); };
+      orow.appendChild(base);
+      for (const o of outs) {
+        const has = SAVE.outfitsOwned.includes(o.id), eq = SAVE.outfitSel[def.id] === o.id;
+        const ob = document.createElement('button'); ob.className = 'btn small' + (eq ? ' primary' : '');
+        ob.textContent = eq ? o.name + ' ✓' : has ? o.name : o.name + ' · 🎨 ' + o.spray;
+        ob.onclick = () => { if (equipOutfitById(o.id)) { toast('🎨 ' + o.name + ' equipped!'); renderChars(); refreshWallets(); } };
+        orow.appendChild(ob);
+      }
+      card.appendChild(orow);
+    }
+    grid.appendChild(card);
   }
   refreshWallets();
 }
@@ -1733,33 +2302,60 @@ function drawBoard(cv, b) {
   g.fillStyle = col;
   g.beginPath(); g.moveTo(14, 66); g.quadraticCurveTo(10, 44, 30, 42); g.lineTo(96, 42); g.quadraticCurveTo(116, 42, 118, 26); g.lineTo(126, 26); g.quadraticCurveTo(124, 56, 100, 60); g.lineTo(30, 60); g.quadraticCurveTo(16, 60, 14, 66); g.fill();
   g.fillStyle = trim; g.fillRect(30, 48, 70, 5);
+  if (b.power) { g.fillStyle = '#ffc93c'; g.font = '900 17px Trebuchet MS'; g.textAlign = 'center'; g.fillText('⚡', 66, 40); }
   g.fillStyle = 'rgba(0,0,0,0.55)';
   g.beginPath(); g.arc(38, 70, 7, 0, 7); g.fill();
   g.beginPath(); g.arc(96, 70, 7, 0, 7); g.fill();
 }
+function shopTab(name) {
+  for (const t of ['boards', 'outfits', 'upgrades', 'packs', 'bundles']) {
+    const tab = $('tab-' + t), pane = $('shop-' + t);
+    if (tab) tab.classList.toggle('sel', t === name);
+    if (pane) pane.style.display = t === name ? (t === 'boards' || t === 'outfits' ? 'grid' : 'block') : 'none';
+  }
+  AUDIO.sfx('click');
+}
 function renderShop() {
   const bg = $('shop-boards'); bg.innerHTML = '';
   for (const b of BOARDS) {
-    const owned = SAVE.boardsOwned.includes(b.id), sel = SAVE.boardSel === b.id;
+    const owned = SAVE.boardsOwned.includes(b.id), sel = SAVE.boardSel === b.id && !trialBoardId;
     const card = document.createElement('div'); card.className = 'card char-card' + (sel ? ' sel' : '');
-    card.innerHTML = (sel ? '<span class="badge">IN USE</span>' : owned ? '' : '<span class="badge lock">LOCKED</span>') +
+    card.innerHTML = (b.power ? '<span class="badge" style="background:var(--gold);color:#3a2703">⚡ SUPER</span>' : sel ? '<span class="badge">IN USE</span>' : owned ? '' : '<span class="badge lock">LOCKED</span>') +
       '<canvas width="132" height="92" style="width:92px;height:64px"></canvas><div class="nm">' + b.name + '</div><div class="pr">' + b.desc + '</div>';
     drawBoard(card.querySelector('canvas'), b);
     const btn = document.createElement('button');
-    if (sel) { btn.className = 'btn small'; btn.textContent = 'Selected ✓'; btn.disabled = true; }
-    else if (owned) { btn.className = 'btn primary small'; btn.textContent = 'Select'; btn.onclick = () => { SAVE.boardSel = b.id; applyBoardSkin(); persist(); AUDIO.sfx('click'); renderShop(); }; }
+    if (sel) { btn.className = 'btn small'; btn.textContent = 'Selected ✓'; btn.disabled = true; card.appendChild(btn); }
+    else if (owned) { btn.className = 'btn primary small'; btn.textContent = 'Select'; btn.onclick = () => { SAVE.boardSel = b.id; trialBoardId = null; applyBoardSkin(); persist(); AUDIO.sfx('click'); renderShop(); }; card.appendChild(btn); }
     else {
+      const row = document.createElement('div'); row.style.display = 'flex'; row.style.gap = '6px'; row.style.justifyContent = 'center';
       btn.className = 'btn gold small'; btn.textContent = 'Buy · ' + priceHTML(b.cur, b.price);
-      btn.onclick = () => {
-        const bal = b.cur === 'keys' ? SAVE.keys : SAVE.coins;
-        if (bal < b.price) { toast('Not enough ' + (b.cur === 'keys' ? 'keys' : 'coins') + ' yet!'); return; }
-        if (b.cur === 'keys') SAVE.keys -= b.price; else SAVE.coins -= b.price;
-        SAVE.boardsOwned.push(b.id); SAVE.boardSel = b.id; applyBoardSkin(); persist();
-        AUDIO.sfx('buy'); toast('🛹 ' + b.name + ' unlocked!'); renderShop(); refreshWallets();
-      };
+      btn.onclick = () => { if (buyBoardById(b.id)) { toast('🛹 ' + b.name + ' unlocked!'); renderShop(); refreshWallets(); } else toast('Not enough ' + (b.cur === 'keys' ? 'keys' : 'coins') + ' yet!'); };
+      row.appendChild(btn);
+      if (SAVE.trials > 0) {
+        const tb = document.createElement('button'); tb.className = 'btn small'; tb.textContent = '🎟 Trial';
+        tb.onclick = () => { if (useTrialBoard(b.id)) renderShop(); };
+        row.appendChild(tb);
+      }
+      card.appendChild(row);
     }
-    card.appendChild(btn); bg.appendChild(card);
+    bg.appendChild(card);
   }
+  /* outfits pane */
+  const og = $('shop-outfits'); og.innerHTML = '';
+  for (const o of OUTFITS) {
+    const ch = CHARACTERS.find(c => c.id === o.char);
+    const has = SAVE.outfitsOwned.includes(o.id), eq = SAVE.outfitSel[o.char] === o.id, charOwned = SAVE.charsOwned.includes(o.char);
+    const card = document.createElement('div'); card.className = 'card char-card' + (eq ? ' sel' : '');
+    card.innerHTML = (eq ? '<span class="badge">ON</span>' : has ? '' : '<span class="badge lock">🎨 ' + o.spray + '</span>') +
+      '<canvas width="120" height="120"></canvas><div class="nm">' + o.name + '</div><div class="pr">' + ch.name + ' · district edition' + (charOwned ? '' : ' (unlock ' + ch.name + ' first)') + '</div>';
+    drawPortrait(card.querySelector('canvas'), Object.assign({}, ch, o.colors));
+    const btn = document.createElement('button');
+    if (eq) { btn.className = 'btn small'; btn.textContent = 'Equipped ✓'; btn.disabled = true; }
+    else if (has) { btn.className = 'btn primary small'; btn.textContent = 'Equip'; btn.onclick = () => { if (equipOutfitById(o.id)) { toast('🎨 ' + o.name + ' equipped!'); renderShop(); } }; }
+    else { btn.className = 'btn gold small'; btn.textContent = 'Buy · 🎨 ' + o.spray; btn.onclick = () => { if (equipOutfitById(o.id)) { toast('🎨 ' + o.name + ' unlocked + equipped!'); renderShop(); refreshWallets(); } }; }
+    card.appendChild(btn); og.appendChild(card);
+  }
+  /* upgrades pane */
   const ug = $('shop-upgrades'); ug.innerHTML = '';
   for (const u of UPGRADES) {
     const lv = upgLevel(u.id), maxed = lv >= 5;
@@ -1779,9 +2375,74 @@ function renderShop() {
     }
     row.appendChild(btn); ug.appendChild(row);
   }
+  /* packs pane (+ daily deal + boosters) */
+  const pk = $('shop-packs'); pk.innerHTML = '';
+  const note = document.createElement('p');
+  note.style.cssText = 'color:var(--ink-dim);font-size:13px;line-height:1.5;margin-bottom:12px';
+  note.textContent = 'Everything here is bought with currency you earn in runs — coins, keys and spray cans. No real money, ever.';
+  pk.appendChild(note);
+  const dp = dealPack(), dCost = dealCost(dp), dealDone = SAVE.dealDate === todayStr();
+  const dcard = document.createElement('div'); dcard.className = 'card'; dcard.style.borderColor = 'var(--gold)';
+  dcard.innerHTML = '<div class="row"><div class="mini-ico">🔥</div><div class="grow"><h3>Daily Deal — ' + dp.name + '</h3><p>' + rewardsText(dp.give) + ' · today only, 40% off</p></div></div>';
+  const db = document.createElement('button'); db.className = 'btn gold small'; db.style.width = '100%'; db.style.marginTop = '10px';
+  db.textContent = dealDone ? 'Deal claimed ✓' : 'Buy deal · ' + costText(dCost) + ' (was ' + costText(dp.cost) + ')';
+  db.disabled = dealDone;
+  db.onclick = () => { if (buyPackById(dp.id, true)) renderShop(); };
+  dcard.appendChild(db); pk.appendChild(dcard);
+  for (const p of PACKS) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<div class="row"><div class="mini-ico">' + p.ico + '</div><div class="grow"><h3>' + p.name + '</h3><p>' + p.desc + '<br><b style="color:var(--gold)">' + rewardsText(p.give) + '</b></p></div></div>';
+    const btn = document.createElement('button'); btn.className = 'btn gold small'; btn.style.width = '100%'; btn.style.marginTop = '10px';
+    btn.textContent = 'Buy · ' + costText(p.cost);
+    btn.onclick = () => { if (buyPackById(p.id, false)) renderShop(); };
+    card.appendChild(btn); pk.appendChild(card);
+  }
+  const bh = document.createElement('h3'); bh.textContent = '🎒 Boosters — buy now, use on the Boost screen'; bh.style.cssText = 'margin:16px 2px 10px;font-size:15px';
+  pk.appendChild(bh);
+  for (const b of BOOSTERS) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<div class="row"><div class="mini-ico">' + b.ico + '</div><div class="grow"><h3>' + b.name + ' <span style="color:var(--ink-faint);font-size:12px">in bag: ' + (SAVE.boostInv[b.id] || 0) + '</span></h3><p>' + b.desc + '</p></div></div>';
+    const btn = document.createElement('button'); btn.className = 'btn gold small'; btn.style.width = '100%'; btn.style.marginTop = '10px';
+    btn.textContent = 'Buy · 🪙 ' + fmt(b.cost);
+    btn.onclick = () => { if (buyBoosterById(b.id)) renderShop(); };
+    card.appendChild(btn); pk.appendChild(card);
+  }
+  /* bundles pane (starter, event, season hunt) */
+  const bd = $('shop-bundles'); bd.innerHTML = '';
+  const sc = document.createElement('div'); sc.className = 'card';
+  sc.innerHTML = '<div class="row"><div class="mini-ico">🎁</div><div class="grow"><h3>Starter Pack <span style="color:var(--gold);font-size:12px">ONE-TIME</span></h3><p>New-runner jump start: 🔑 2 keys · 🎟 1 trial · 🎨 3 spray · 🛹 Bamboo Cruiser</p></div></div>';
+  const sb = document.createElement('button'); sb.className = 'btn gold small'; sb.style.width = '100%'; sb.style.marginTop = '10px';
+  sb.textContent = SAVE.starterBought ? 'Claimed ✓' : 'Buy · 🪙 600';
+  sb.disabled = SAVE.starterBought;
+  sb.onclick = () => { if (buyBundleById('starter')) renderShop(); };
+  sc.appendChild(sb); bd.appendChild(sc);
+  const ec = document.createElement('div'); ec.className = 'card'; ec.style.borderColor = 'var(--danger)';
+  ec.innerHTML = '<div class="row"><div class="mini-ico">🌆</div><div class="grow"><h3>Neon Nights Event Bundle <span style="color:var(--danger);font-size:12px">LIMITED</span></h3><p>🧒 Neon Phantom · 🛹 Neon Wave · 🎨 5 spray cans</p></div></div>';
+  const eb = document.createElement('button'); eb.className = 'btn gold small'; eb.style.width = '100%'; eb.style.marginTop = '10px';
+  eb.textContent = SAVE.eventBought ? 'Claimed ✓' : 'Buy · 🔑 15';
+  eb.disabled = SAVE.eventBought;
+  eb.onclick = () => { if (buyBundleById('event')) renderShop(); };
+  ec.appendChild(eb); bd.appendChild(ec);
+  const hunt = document.createElement('div'); hunt.className = 'card';
+  const next = HUNT_TIERS.find((t, i) => !SAVE.hunt.claimed.includes(i));
+  hunt.innerHTML = '<h3>🏆 Season Hunt</h3><p>Every metre you run feeds the hunt. Total: <b style="color:var(--gold)">' + fmt(SAVE.huntXp) + ' m</b>' + (next ? ' · next reward at ' + fmt(next.xp) + ' m' : ' · ladder complete!') + '</p><div class="bar"><i style="width:' + clamp(SAVE.huntXp / HUNT_TIERS[HUNT_TIERS.length - 1].xp * 100, 0, 100) + '%"></i></div>';
+  bd.appendChild(hunt);
+  HUNT_TIERS.forEach((t, i) => {
+    const claimed = SAVE.hunt.claimed.includes(i), ready = SAVE.huntXp >= t.xp;
+    const row = document.createElement('div'); row.className = 'card';
+    row.innerHTML = '<div class="row"><div class="mini-ico">' + (claimed ? '✅' : ready ? '🎁' : '🔒') + '</div><div class="grow"><h3 style="font-size:14.5px">Tier ' + (i + 1) + ' — ' + fmt(t.xp) + ' m</h3><p>Reward: ' + t.label + '</p><div class="bar"><i style="width:' + clamp(SAVE.huntXp / t.xp * 100, 0, 100) + '%"></i></div></div></div>';
+    if (!claimed) {
+      const btn = document.createElement('button'); btn.className = 'btn gold small'; btn.style.width = '100%'; btn.style.marginTop = '9px';
+      btn.textContent = ready ? 'Claim reward' : 'Locked — ' + fmt(Math.max(0, t.xp - SAVE.huntXp)) + ' m to go';
+      btn.disabled = !ready;
+      btn.onclick = () => { if (claimHuntTier(i)) renderShop(); };
+      row.appendChild(btn);
+    }
+    bd.appendChild(row);
+  });
   refreshWallets();
 }
-const MISSION_ICONS = { coins: '🪙', distance: '🏃', powerups: '⚡', bananas: '🍌', jumps: '🦘', slides: '🎢', boxes: '🎁', boardSec: '🛹', scoreRun: '⭐' };
+const MISSION_ICONS = { coins: '🪙', distance: '🏃', powerups: '⚡', bananas: '🥤', jumps: '🦘', slides: '🎢', boxes: '🎁', boardSec: '🛹', scoreRun: '⭐' };
 function renderMissions() {
   $('mis-mult').textContent = '×' + SAVE.mult;
   $('mis-mult-fill').style.width = clamp(SAVE.mult / 30 * 100, 3, 100) + '%';
@@ -1809,6 +2470,7 @@ function renderRanks() {
     el.appendChild(row);
   });
 }
+
 /* ---------------- NAV + BUTTONS ---------------- */
 function openSub(name) {
   AUDIO.init(); AUDIO.sfx('click');
@@ -1828,7 +2490,7 @@ document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click',
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { AUDIO.sfx('click'); refreshHome(); showScreen('scr-home'); }));
 $('btn-play').addEventListener('click', () => { AUDIO.init(); AUDIO.sfx('click'); showScreen('scr-boost'); });
 /* boosts */
-const boostSel = { head: false, score: false };
+const boostSel = { head: false, score: false, coin: false };
 function boostCard(id, key, cost) {
   $(id).addEventListener('click', () => {
     boostSel[key] = !boostSel[key];
@@ -1836,28 +2498,31 @@ function boostCard(id, key, cost) {
     $(id).classList.toggle('sel', boostSel[key]); AUDIO.sfx('click');
   });
 }
-boostCard('boost-head', 'head', 300); boostCard('boost-score', 'score', 500);
+boostCard('boost-head', 'head', 300); boostCard('boost-score', 'score', 500); boostCard('boost-coin', 'coin', 400);
 function beginFromBoost() {
-  let cost = (boostSel.head ? 300 : 0) + (boostSel.score ? 500 : 0);
+  const prices = { head: 300, score: 500, coin: 400 };
+  let cost = 0;
+  for (const k of ['head', 'score', 'coin']) if (boostSel[k] && !(SAVE.boostInv[k] > 0)) cost += prices[k];
   if (SAVE.coins < cost) { toast('Not enough coins!'); return; }
-  SAVE.coins -= cost; persist();
-  G.boosts.head = boostSel.head; G.boosts.score = boostSel.score;
-  boostSel.head = boostSel.score = false;
-  $('boost-head').classList.remove('sel'); $('boost-score').classList.remove('sel');
+  SAVE.coins -= cost;
+  for (const k of ['head', 'score', 'coin']) if (boostSel[k] && SAVE.boostInv[k] > 0) SAVE.boostInv[k]--;
+  persist();
+  G.boosts.head = boostSel.head; G.boosts.score = boostSel.score; G.boosts.coin = boostSel.coin;
+  boostSel.head = boostSel.score = boostSel.coin = false;
+  $('boost-head').classList.remove('sel'); $('boost-score').classList.remove('sel'); $('boost-coin').classList.remove('sel');
   hideScreens(); startRun();
 }
 $('btn-boost-go').addEventListener('click', beginFromBoost);
-$('btn-boost-skip').addEventListener('click', () => { G.boosts.head = G.boosts.score = false; hideScreens(); startRun(); });
+$('btn-boost-skip').addEventListener('click', () => { G.boosts.head = G.boosts.score = G.boosts.coin = false; hideScreens(); startRun(); });
 /* shop tabs */
-$('tab-boards').addEventListener('click', () => { $('tab-boards').classList.add('sel'); $('tab-upgrades').classList.remove('sel'); $('shop-boards').style.display = 'grid'; $('shop-upgrades').style.display = 'none'; AUDIO.sfx('click'); });
-$('tab-upgrades').addEventListener('click', () => { $('tab-upgrades').classList.add('sel'); $('tab-boards').classList.remove('sel'); $('shop-boards').style.display = 'none'; $('shop-upgrades').style.display = 'block'; AUDIO.sfx('click'); });
+for (const t of ['boards', 'outfits', 'upgrades', 'packs', 'bundles']) $('tab-' + t).addEventListener('click', () => shopTab(t));
 /* pause / over */
 function pauseGame() { if (G.state !== 'run') return; G.state = 'pause'; $('hud').classList.remove('on'); showScreen('scr-pause'); AUDIO.sfx('click'); }
 $('btn-pause').addEventListener('click', pauseGame);
 $('btn-resume').addEventListener('click', () => { hideScreens(); $('hud').classList.add('on'); G.state = 'run'; AUDIO.sfx('click'); });
-$('btn-restart').addEventListener('click', () => { G.boosts.head = G.boosts.score = false; hideScreens(); startRun(); });
+$('btn-restart').addEventListener('click', () => { G.boosts.head = G.boosts.score = G.boosts.coin = false; hideScreens(); startRun(); });
 $('btn-quit').addEventListener('click', () => { resetWorld(); G.distance = 0; setState('home'); AUDIO.sfx('click'); });
-$('btn-again').addEventListener('click', () => { stopReviveTimer(); $('dlg-name').classList.remove('on'); G.boosts.head = G.boosts.score = false; hideScreens(); startRun(); });
+$('btn-again').addEventListener('click', () => { stopReviveTimer(); $('dlg-name').classList.remove('on'); G.boosts.head = G.boosts.score = G.boosts.coin = false; hideScreens(); startRun(); });
 $('btn-over-home').addEventListener('click', () => { stopReviveTimer(); $('dlg-name').classList.remove('on'); resetWorld(); G.distance = 0; setState('home'); });
 $('btn-revive').addEventListener('click', () => { stopReviveTimer(); $('revive-wrap').style.display = 'none'; $('dlg-name').classList.remove('on'); hideScreens(); revive(); });
 $('btn-board').addEventListener('click', tryBoard);
@@ -1905,14 +2570,14 @@ $('btn-reset-yes').addEventListener('click', () => {
   localStorage.removeItem(SAVE_KEY);
   const fresh = defaultSave(); for (const k in fresh) SAVE[k] = fresh[k];
   SAVE.missions = genMissions(); persist();
-  setMonkey('koko'); $('dlg-reset').classList.remove('on');
+  setRunner(SAVE.charSel); $('dlg-reset').classList.remove('on');
   $('set-music').value = 70; $('set-sfx').value = 85;
-  toast('Progress reset. Fresh jungle, fresh monkey.');
+  toast('Progress reset. Fresh city, fresh runner.');
 });
 /* ---------------- INPUT ---------------- */
 function doJump() {
   if (G.state !== 'run' || !G.grounded || flying()) return;
-  G.vy = G.sneakT > 0 ? 10.8 : 8.9; G.grounded = false;
+  G.vy = (G.sneakT > 0 || (G.boardT > 0 && currentBoard().power === 'jump')) ? 10.8 : 8.9; G.grounded = false;
   SAVE.stats.jumps++; missionAdd('jumps', 1); AUDIO.sfx('jump');
 }
 function doSlide() {
@@ -1963,13 +2628,28 @@ const _landCheck = setInterval(() => {
   }
 }, 40);
 /* ---------------- BOOT ---------------- */
-setMonkey(SAVE.charSel);
+setRunner(SAVE.charSel);
 dailySync(); refreshHome(); updateChips();
 window.JR = {
   G, SAVE, AUDIO, ready: false,
-  startRun: () => { G.boosts.head = G.boosts.score = false; hideScreens(); startRun(); },
+  startRun: () => { G.boosts.head = G.boosts.score = G.boosts.coin = false; hideScreens(); startRun(); },
   screen: name => { if (name === 'home') { refreshHome(); showScreen('scr-home'); } else if (name === 'chars') { renderChars(); showScreen('scr-chars'); } else if (name === 'shop') { renderShop(); showScreen('scr-shop'); } else if (name === 'missions') { renderMissions(); showScreen('scr-missions'); } else if (name === 'ranks') { renderRanks(); showScreen('scr-ranks'); } else if (name === 'settings') showScreen('scr-settings'); else if (name === 'boost') showScreen('scr-boost'); else if (name === 'howto') showScreen('scr-howto'); else if (name === 'exit') $('dlg-exit').classList.add('on'); else if (name === 'none') hideScreens(); },
   give: (c, k) => { SAVE.coins += c || 0; SAVE.keys += k || 0; persist(); refreshWallets(); },
+  giveSpray: n => { SAVE.spray += n || 0; persist(); refreshWallets(); },
+  giveTrials: n => { SAVE.trials += n || 0; persist(); refreshWallets(); },
+  buyChar: id => buyCharById(id),
+  buyBoard: id => buyBoardById(id),
+  equipOutfit: id => equipOutfitById(id),
+  buyPack: (id, deal) => buyPackById(id, !!deal),
+  buyBundle: w => buyBundleById(w),
+  claimHunt: i => claimHuntTier(i),
+  buyBooster: id => buyBoosterById(id),
+  trialChar: id => useTrialChar(id),
+  trialBoard: id => useTrialBoard(id),
+  huntAdd: n => { SAVE.huntXp += n || 0; persist(); },
+  spin: a => { if (runner) runner.root.rotation.y = a; },
+  shopTab: name => shopTab(name),
+  debug: () => ({ char: runnerDef ? runnerDef.id : null, charSel: SAVE.charSel, boardSel: SAVE.boardSel, trialCharId, trialBoardId, spray: SAVE.spray, trials: SAVE.trials, huntXp: SAVE.huntXp, huntClaimed: SAVE.hunt.claimed.slice(), boostInv: Object.assign({}, SAVE.boostInv), starterBought: SAVE.starterBought, eventBought: SAVE.eventBought, outfitsOwned: SAVE.outfitsOwned.slice(), outfitSel: Object.assign({}, SAVE.outfitSel) }),
   power: kind => activatePower(kind, false),
   board: () => tryBoard(),
   crash: () => { if (G.state === 'run') { G.invincibleT = 0; G.boardT = 0; endRun('crash'); } },
@@ -1980,7 +2660,7 @@ window.JR = {
 };
 animate();
 (function boot() {
-  const tips = ['SHARPENING THE VINES…', 'WAKING THE TIGER…', 'POLISHING THE COINS…', 'TEACHING THE MONKEY…'];
+  const tips = ['ROLLING INTO THE STATION…', 'WAKING THE GUARD…', 'POLISHING THE COINS…', 'LACING THE SNEAKERS…'];
   let p = 0; const bar = $('load-bar'), tip = $('load-tip');
   const iv = setInterval(() => {
     p = Math.min(100, p + rand(9, 20));
