@@ -316,7 +316,7 @@ input[type=range]{width:100%;accent-color:var(--yellow);margin:8px 0 2px}.seg-ro
  #scr-online .scr-title{font-size:20px}
  #scr-online .backbtn{width:32px;height:32px}
  #scr-online .pen-stage{display:none}
- #scr-online .sheet{margin-top:0;max-height:calc(100dvh - 46px);overflow-y:auto;padding:8px 14px calc(10px + env(safe-area-inset-bottom));
+ #scr-online .sheet{margin-top:0;max-height:calc(100dvh - 46px);overflow-y:auto;padding:8px 14px calc(6px + env(safe-area-inset-bottom));
    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,auto);grid-auto-flow:column;column-gap:14px;align-content:start}
  #scr-online .sheet>*{min-width:0}
  #scr-online .field-label{margin:7px 0 4px}
@@ -3860,6 +3860,7 @@ class MiniMQTT{
    response hops brokers in the same order — host/guest cannot split. */
 const MQTT_OVERRIDE=new URLSearchParams(location.search).get('mqtt');
 const BROKERS=MQTT_OVERRIDE?[{name:'Local',url:MQTT_OVERRIDE}]:[
+ {name:'Eclipse',url:'wss://mqtt.eclipseprojects.io/mqtt'},
  {name:'EMQX',url:'wss://broker.emqx.io:8084/mqtt'},
  {name:'HiveMQ',url:'wss://broker.hivemq.com:8884/mqtt'},
  {name:'ConnectMQ',url:'wss://broker.connectmq.com:8084/mqtt'},
