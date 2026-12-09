@@ -2444,7 +2444,9 @@ function stepPhysics(dt){
      if(b.state!=='live')return;
      const isDrag=(typeof drag!=='undefined'&&drag&&drag.b===b);
      const isReturn=dragReturn&&dragReturn.b===b;
-     if(isDrag)applyDragSpring(b,drag.grabS,drag.targetX,drag.targetZ,h,false);
+     if(isDrag){ // v1.3.2: pen LOCKED while aiming — no move, no rotate; only marker/arrow/power move. Spin starts on release.
+       b.x=drag.startX;b.z=drag.startZ;b.a=drag.startA;b.vx=0;b.vz=0;b.w=0;syncMesh(b);return;
+     }
      if(isReturn){
        applyDragSpring(b,dragReturn.grabS,dragReturn.startGrabX,dragReturn.startGrabZ,h,true);
        const angErr=angNorm(dragReturn.startA-b.a);
@@ -3204,8 +3206,8 @@ function bindInput(){
  const cancelDrag=()=>{
    if(!drag)return;
    const d=drag;drag=null;hideAim();fpAimEnd(false);
-   dragReturn={b:d.b,grabS:d.grabS,startX:d.startX,startZ:d.startZ,startA:d.startA,
-     startGrabX:d.startGrabX,startGrabZ:d.startGrabZ,t:0};
+   // Pen never moved during drag, so cancel/weak drag leaves it exactly untouched.
+   d.b.x=d.startX;d.b.z=d.startZ;d.b.a=d.startA;d.b.vx=0;d.b.vz=0;d.b.w=0;syncMesh(d.b);
  };
  const release=ev=>{
    if(!drag)return;
@@ -3214,8 +3216,8 @@ function bindInput(){
    drag=null;hideAim();
    fpAimEnd(true);
    if(typeof tutorialOnShot==='function')tutorialOnShot();
-   // Preserve part of the real drag motion, then add the flick impulse at the same grab point.
-   d.b.vx*=.35;d.b.vz*=.35;d.b.w*=.55;
+   // Pen was locked during drag; release impulse at the grabbed point creates all travel + spin.
+   d.b.x=d.startX;d.b.z=d.startZ;d.b.a=d.startA;d.b.vx=0;d.b.vz=0;d.b.w=0;syncMesh(d.b);
    if(match.cfg.vs==='online'&&ONLINE.role==='guest'){onlineSendShot(shotMode,d.angle,d.power,d.grabT);setStatus('SHOT SENT…');match.phase='sim';match.turnDeadline=0;updateTurnTimerUI();return;}
    doShot(shotMode,d.angle,d.power,d.grabT,d.startA);
  };
