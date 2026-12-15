@@ -4602,4 +4602,29 @@ async function runTests(){
 }
 document.addEventListener('DOMContentLoaded',boot);
 </script>
+<script>
+/* Pen Fight Instagram tracking (15 Dec 2026): anonymous counts only, fail-safe.
+   ?src=instagram visitor = ig-visits, match start = ig-plays (once per session). */
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('src')!=='instagram')return;
+    function hit(key,flag){
+      try{
+        if(sessionStorage.getItem(flag))return;
+        sessionStorage.setItem(flag,'1');
+        fetch('https://abacus.jasoncameron.dev/hit/penfight07/'+key,{keepalive:true}).catch(function(){});
+      }catch(e){}
+    }
+    hit('ig-visits','pf_ig_visit');
+    var orig=window.newMatch;
+    if(typeof orig==='function'){
+      window.newMatch=function(cfg){
+        hit('ig-plays','pf_ig_play');
+        return orig.apply(this,arguments);
+      };
+    }
+  }catch(e){}
+})();
+</script>
 </body></html>
