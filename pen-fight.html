@@ -4837,12 +4837,16 @@ async function runTests(){
 document.addEventListener('DOMContentLoaded',boot);
 </script>
 <script>
-/* Pen Fight Instagram tracking (15 Dec 2026): anonymous counts only, fail-safe.
-   ?src=instagram visitor = ig-visits, match start = ig-plays (once per session). */
+/* Pen Fight Instagram tracking (15 Dec 2026, DM keys 18 Dec): anonymous counts
+   only, fail-safe. ?src=instagram = ig-visits/ig-plays (bio link);
+   ?src=instagram-dm = ig-dm-visits/ig-dm-plays (comment-LINK DM automation).
+   Once per session each. */
 (function(){
   try{
     var q=new URLSearchParams(location.search);
-    if(q.get('src')!=='instagram')return;
+    var src=q.get('src');
+    if(src!=='instagram'&&src!=='instagram-dm')return;
+    var dm=src==='instagram-dm';
     function hit(key,flag){
       try{
         if(sessionStorage.getItem(flag))return;
@@ -4850,11 +4854,11 @@ document.addEventListener('DOMContentLoaded',boot);
         fetch('https://abacus.jasoncameron.dev/hit/penfight07/'+key,{keepalive:true}).catch(function(){});
       }catch(e){}
     }
-    hit('ig-visits','pf_ig_visit');
+    hit(dm?'ig-dm-visits':'ig-visits',dm?'pf_ig_dm_visit':'pf_ig_visit');
     var orig=window.newMatch;
     if(typeof orig==='function'){
       window.newMatch=function(cfg){
-        hit('ig-plays','pf_ig_play');
+        hit(dm?'ig-dm-plays':'ig-plays',dm?'pf_ig_dm_play':'pf_ig_play');
         return orig.apply(this,arguments);
       };
     }
